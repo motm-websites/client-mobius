@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOBIUS+ — Battery Lifecycle Intelligence for the Enterprise</title>
+  <meta name="description" content="MOBIUS+ is the enterprise battery lifecycle intelligence platform by Tata Elxsi — connecting battery data across manufacturing, operation, second life, and recycling. EU Battery Passport deadline: 18 Feb 2027. Schedule a consultation today.">
+  <meta property="og:title" content="MOBIUS+ — Battery Lifecycle Intelligence for the Enterprise">
+  <meta property="og:description" content="MOBIUS+ connects battery data across the full lifecycle into a single, persistent, compliance-ready intelligence platform. Built by Tata Elxsi.">
+  <meta property="og:image" content="assets/hero-battery-network.jpg">
+  <!-- DEPLOY STEP: replace og:url with absolute live URL -->
+  <meta property="og:url" content="https://example.com/">
+  <meta name="theme-color" content="#0374ce">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =============================================
+       ROOT TOKENS
+    ============================================= */
+    :root {
+      --brand-bg: #ffffff;
+      --brand-fg: #111111;
+      --brand-accent: #0374ce;
+      --brand-accent-2: #14b589;
+      --font-display: 'Sora', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+
+      /* Extended palette */
+      --canvas: #f8f9fb;
+      --canvas-2: #f0f3f7;
+      --panel: #ffffff;
+      --panel-border: rgba(3, 116, 206, 0.12);
+      --fg-secondary: #4a5568;
+      --fg-muted: #718096;
+      --accent-muted: rgba(3, 116, 206, 0.08);
+      --accent-hover: #0260b0;
+      --accent-2-muted: rgba(20, 181, 137, 0.1);
+
+      /* Spacing */
+      --space-xs: 0.5rem;
+      --space-sm: 1rem;
+      --space-md: 1.5rem;
+      --space-lg: 2.5rem;
+      --space-xl: 4rem;
+      --space-2xl: 6rem;
+
+      /* Radius */
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+
+      /* Easing */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+      /* Shadows */
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+    body {
+      overflow-x: clip;
+      background: var(--brand-bg);
+      color: var(--brand-fg);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg, video { max-width: 100%; height: auto; display: block; }
+
+    a { color: var(--brand-accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); }
+
+    h1, h2, h3, h4, h5 { font-family: var(--font-display); line-height: 1.15; color: var(--brand-fg); }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: var(--space-sm);
+      background: var(--brand-accent);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      font-family: var(--font-body);
+      font-weight: 600;
+      z-index: 9999;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* Focus visible */
+    :focus-visible {
+      outline: 2px solid var(--brand-accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    /* =============================================
+       SHARED BUTTON STYLES
+    ============================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), transform 0.15s var(--ease-out);
+      text-decoration: none;
+      white-space: nowrap;
+      min-height: 44px;
+    }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--brand-accent);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(3, 116, 206, 0.3);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(3, 116, 206, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--brand-accent);
+      border: 1.5px solid var(--brand-accent);
+    }
+    .btn-secondary:hover {
+      background: var(--accent-muted);
+      color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-outline-light {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      backdrop-filter: blur(8px);
+    }
+    .btn-outline-light:hover {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border-color: rgba(255,255,255,0.7);
+    }
+
+    @media (pointer: coarse) {
+      .btn { min-height: 44px; }
+    }
+
+    /* =============================================
+       SECTION CHROME
+    ============================================= */
+    .section-kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: var(--space-sm);
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--brand-fg);
+      margin-bottom: var(--space-sm);
+    }
+
+    .section-lede {
+      font-size: 1.0625rem;
+      color: var(--fg-secondary);
+      max-width: 68ch;
+      line-height: 1.7;
+    }
+
+    .section-header { margin-bottom: var(--space-xl); }
+    .section-header.centered { text-align: center; }
+    .section-header.centered .section-lede { margin-left: auto; margin-right: auto; }
+
+    /* =============================================
+       CONTAINER
+    ============================================= */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+
+    /* =============================================
+       ENTRANCE ANIMATIONS
+    ============================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal.in { transition-delay: 0s; }
+    .reveal:nth-child(2) { transition-delay: 0.08s; }
+    .reveal:nth-child(3) { transition-delay: 0.16s; }
+    .reveal:nth-child(4) { transition-delay: 0.24s; }
+    .reveal:nth-child(5) { transition-delay: 0.32s; }
+    .reveal:nth-child(6) { transition-delay: 0.40s; }
+    .reveal:nth-child(7) { transition-delay: 0.48s; }
+    .reveal:nth-child(8) { transition-delay: 0.56s; }
+
+    .reveal-group .reveal { transition-delay: 0s !important; }
+    .reveal-group.in .reveal:nth-child(1) { transition-delay: 0s !important; }
+    .reveal-group.in .reveal:nth-child(2) { transition-delay: 0.1s !important; }
+    .reveal-group.in .reveal:nth-child(3) { transition-delay: 0.2s !important; }
+    .reveal-group.in .reveal:nth-child(4) { transition-delay: 0.3s !important; }
+    .reveal-group.in .reveal:nth-child(5) { transition-delay: 0.4s !important; }
+    .reveal-group.in .reveal:nth-child(6) { transition-delay: 0.5s !important; }
+    .reveal-group.in .reveal:nth-child(7) { transition-delay: 0.6s !important; }
+    .reveal-group.in .reveal:nth-child(8) { transition-delay: 0.7s !important; }
+
+    /* =============================================
+       HERO SECTION
+    ============================================= */
+    .page-hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      padding: calc(var(--space-2xl) + 80px) 0 var(--space-2xl);
+      overflow: hidden;
+    }
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .page-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .page-hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        110deg,
+        rgba(5, 10, 24, 0.90) 0%,
+        rgba(5, 10, 24, 0.75) 50%,
+        rgba(3, 60, 110, 0.55) 100%
+      );
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .page-hero-inner {
+      max-width: 760px;
+    }
+
+    .page-hero-kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent-2);
+      margin-bottom: var(--space-md);
+      opacity: 0;
+      animation: heroFadeUp 0.8s var(--ease-out) 0.1s forwards;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: var(--space-md);
+      opacity: 0;
+      animation: heroFadeUp 0.8s var(--ease-out) 0.25s forwards;
+    }
+
+    .page-hero h1 .accent-word {
+      color: var(--brand-accent);
+    }
+
+    .page-hero-lede {
+      font-size: 1.0625rem;
+      color: rgba(255,255,255,0.82);
+      max-width: 62ch;
+      line-height: 1.75;
+      margin-bottom: var(--space-lg);
+      opacity: 0;
+      animation: heroFadeUp 0.8s var(--ease-out) 0.4s forwards;
+    }
+
+    .page-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      opacity: 0;
+      animation: heroFadeUp 0.8s var(--ease-out) 0.55s forwards;
+    }
+
+    /* Urgency badge */
+    .hero-urgency {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 100px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #fca5a5;
+      margin-bottom: var(--space-md);
+      opacity: 0;
+      animation: heroFadeUp 0.8s var(--ease-out) 0.05s forwards;
+    }
+    .hero-urgency .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ef4444;
+      animation: pulse 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* Hero floating particle layer */
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-particles span {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      opacity: 0;
+      animation: floatUp var(--dur, 8s) var(--delay, 0s) linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(0) scale(1); }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.3; }
+      100% { opacity: 0; transform: translateY(-80vh) scale(0.5); }
+    }
+
+    @media (max-width: 640px) {
+      .page-hero { min-height: 100svh; }
+      .page-hero h1 { font-size: 2rem; }
+    }
+
+    /* =============================================
+       MARQUEE STRIP
+    ============================================= */
+    .marquee-strip {
+      background: var(--brand-fg);
+      padding: 0.85rem 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      animation: marquee 36s linear infinite;
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0 2rem;
+      white-space: nowrap;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .marquee-item .dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      flex-shrink: 0;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    /* =============================================
+       STATS BAND
+    ============================================= */
+    .stats-band {
+      background: var(--canvas);
+      padding: var(--space-2xl) 0;
+      border-top: 1px solid var(--panel-border);
+      border-bottom: 1px solid var(--panel-border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      padding: var(--space-lg) var(--space-md);
+      border: 1px solid var(--panel-border);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--brand-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s var(--ease-out);
+    }
+
+    .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .stat-card:hover::before { transform: scaleX(1); }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 700;
+      color: var(--brand-accent);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--brand-fg);
+      margin-bottom: 0.6rem;
+      line-height: 1.3;
+    }
+
+    .stat-desc {
+      font-size: 0.8125rem;
+      color: var(--fg-muted);
+      line-height: 1.6;
+    }
+
+    .stat-source {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-size: 0.6875rem;
+      color: var(--fg-muted);
+      font-style: italic;
+    }
+
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =============================================
+       PROBLEM STATEMENT
+    ============================================= */
+    .problem-section {
+      padding: var(--space-2xl) 0;
+      background: var(--brand-bg);
+    }
+
+    .problem-intro {
+      max-width: 72ch;
+      margin-bottom: var(--space-xl);
+    }
+
+    .problem-intro p {
+      color: var(--fg-secondary);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .problem-intro p:last-child { margin-bottom: 0; }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .problem-card {
+      background: var(--canvas);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.25s var(--ease-out);
+      position: relative;
+    }
+
+    .problem-card:hover {
+      border-color: rgba(3,116,206,0.3);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
+    }
+
+    .problem-card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .problem-card-icon svg {
+      width: 18px;
+      height: 18px;
+      color: var(--brand-accent);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+    }
+
+    .problem-card h3 {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--brand-fg);
+    }
+
+    .problem-card p {
+      font-size: 0.875rem;
+      color: var(--fg-secondary);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 1024px) {
+      .problem-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .problem-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =============================================
+       PLATFORM OVERVIEW
+    ============================================= */
+    .platform-section {
+      padding: var(--space-2xl) 0;
+      background: var(--canvas);
+    }
+
+    .platform-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .platform-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .pillar-card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.25s var(--ease-out);
+    }
+
+    .pillar-card:hover {
+      border-color: rgba(3,116,206,0.35);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .pillar-label {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--brand-accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.8125rem;
+      color: var(--fg-secondary);
+      line-height: 1.65;
+    }
+
+    .platform-image-wrap {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .platform-image-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(3,116,206,0.15);
+      pointer-events: none;
+    }
+
+    .platform-image-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .platform-intro p {
+      color: var(--fg-secondary);
+      line-height: 1.8;
+      margin-bottom: 0.9rem;
+    }
+    .platform-intro p:last-child { margin-bottom: 0; }
+
+    @media (max-width: 900px) {
+      .platform-layout { grid-template-columns: 1fr; }
+      .platform-image-wrap { max-width: 600px; }
+    }
+    @media (max-width: 540px) {
+      .platform-pillars { grid-template-columns: 1fr; }
+    }
+
+    /* =============================================
+       CAPABILITIES GRID
+    ============================================= */
+    .capabilities-section {
+      padding: var(--space-2xl) 0;
+      background: var(--brand-bg);
+    }
+
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .capability-card {
+      background: var(--canvas);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      transition: border-color 0.2s, box-shadow 0.25s, transform 0.25s var(--ease-out), background 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .capability-card:hover {
+      background: var(--panel);
+      border-color: rgba(3,116,206,0.3);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .capability-num {
+      font-family: 'Sora', monospace;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--brand-accent);
+      opacity: 0.6;
+    }
+
+    .capability-card h3 {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--brand-fg);
+      line-height: 1.3;
+    }
+
+    .capability-card p {
+      font-size: 0.8125rem;
+      color: var(--fg-secondary);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .capability-link {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--brand-accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: gap 0.2s;
+      margin-top: 0.25rem;
+    }
+    .capability-link:hover { gap: 0.6rem; color: var(--accent-hover); }
+
+    @media (max-width: 1100px) {
+      .capabilities-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .capabilities-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =============================================
+       AUDIENCE SELECTOR
+    ============================================= */
+    .audience-section {
+      padding: var(--space-2xl) 0;
+      background: var(--canvas);
+    }
+
+    .audience-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .audience-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      position: sticky;
+      top: 90px;
+    }
+
+    .audience-tab {
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--fg-secondary);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      border-left: 3px solid transparent;
+    }
+    .audience-tab:hover { background: var(--panel); color: var(--brand-fg); }
+    .audience-tab.active {
+      background: var(--panel);
+      color: var(--brand-accent);
+      border-left-color: var(--brand-accent);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .audience-panel {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      display: none;
+    }
+
+    .audience-panel.active { display: block; }
+
+    .audience-panel h3 {
+      font-size: 1.375rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .audience-panel p {
+      color: var(--fg-secondary);
+      line-height: 1.8;
+      font-size: 0.9375rem;
+    }
+
+    .audience-panel-image {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-top: var(--space-md);
+      aspect-ratio: 16/7;
+    }
+
+    .audience-panel-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 860px) {
+      .audience-layout { grid-template-columns: 1fr; }
+      .audience-tabs { flex-direction: row; flex-wrap: wrap; position: static; }
+      .audience-tab { border-left: none; border-bottom: 3px solid transparent; }
+      .audience-tab.active { border-left: none; border-bottom-color: var(--brand-accent); }
+    }
+
+    /* =============================================
+       DIFFERENTIATORS
+    ============================================= */
+    .differentiators-section {
+      padding: var(--space-2xl) 0;
+      background: var(--brand-bg);
+    }
+
+    .diff-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .diff-sticky {
+      position: sticky;
+      top: 90px;
+    }
+
+    .diff-sticky .section-lede {
+      margin-bottom: var(--space-md);
+    }
+
+    .diff-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5px;
+    }
+
+    .diff-item {
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      background: var(--canvas);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.25s var(--ease-out);
+      margin-bottom: 6px;
+    }
+
+    .diff-item:hover {
+      border-color: rgba(3,116,206,0.3);
+      box-shadow: var(--shadow-sm);
+      transform: translateX(4px);
+    }
+
+    .diff-item h3 {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .diff-item h3::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      flex-shrink: 0;
+    }
+
+    .diff-item p {
+      font-size: 0.8125rem;
+      color: var(--fg-secondary);
+      line-height: 1.65;
+      padding-left: 1.4rem;
+    }
+
+    .diff-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .diff-image img { width: 100%; height: auto; }
+
+    @media (max-width: 860px) {
+      .diff-layout { grid-template-columns: 1fr; }
+      .diff-sticky { position: static; }
+      .diff-image { max-width: 600px; }
+    }
+
+    /* =============================================
+       COMPLIANCE CALLOUT
+    ============================================= */
+    .compliance-section {
+      padding: var(--space-2xl) 0;
+      background: #050e1f;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .compliance-bg-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .compliance-bg-glow::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(3,116,206,0.12) 0%, transparent 70%);
+    }
+
+    .compliance-layout {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: var(--space-xl);
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .compliance-content .section-heading {
+      color: #fff;
+    }
+
+    .compliance-content .section-kicker {
+      color: var(--brand-accent-2);
+    }
+
+    .compliance-body p {
+      color: rgba(255,255,255,0.72);
+      line-height: 1.8;
+      font-size: 0.9375rem;
+      margin-bottom: 1rem;
+    }
+    .compliance-body p:last-child { margin-bottom: 0; }
+
+    .compliance-cta-wrap { margin-top: var(--space-lg); }
+
+    .compliance-image-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .compliance-image-wrap {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(3,116,206,0.25);
+      box-shadow: 0 8px 48px rgba(3,116,206,0.2);
+    }
+    .compliance-image-wrap img { width: 100%; height: auto; }
+
+    .compliance-deadline-box {
+      background: rgba(3,116,206,0.12);
+      border: 1px solid rgba(3,116,206,0.3);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      text-align: center;
+    }
+
+    .compliance-deadline-box .deadline-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0.4rem;
+    }
+
+    .compliance-deadline-box .deadline-date {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .compliance-deadline-box .deadline-sub {
+      font-size: 0.8125rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 0.3rem;
+    }
+
+    @media (max-width: 860px) {
+      .compliance-layout { grid-template-columns: 1fr; }
+      .compliance-image-col { order: -1; max-width: 500px; }
+    }
+
+    /* =============================================
+       CTA BAND
+    ============================================= */
+    .cta-band {
+      padding: var(--space-2xl) 0;
+      background: linear-gradient(135deg, #0c1f3f 0%, #0a2a52 50%, #0d1f3a 100%);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .cta-band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(3,116,206,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-band-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .cta-band .section-heading { color: #fff; }
+    .cta-band .section-kicker { color: var(--brand-accent-2); }
+
+    .cta-band-body {
+      color: rgba(255,255,255,0.72);
+      line-height: 1.8;
+      font-size: 0.9375rem;
+      margin-bottom: var(--space-lg);
+    }
+
+    .cta-band-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    /* =============================================
+       CONTACT SECTION
+    ============================================= */
+    .contact-section {
+      padding: var(--space-2xl) 0;
+      background: var(--canvas);
+      border-top: 1px solid var(--panel-border);
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      margin-bottom: var(--space-sm);
+    }
+
+    .contact-info p {
+      color: var(--fg-secondary);
+      line-height: 1.75;
+      margin-bottom: var(--space-md);
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9375rem;
+      color: var(--fg-secondary);
+      margin-bottom: 0.6rem;
+    }
+
+    .contact-detail svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--brand-accent);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    .contact-detail a { color: var(--brand-accent); }
+    .contact-detail a:hover { color: var(--accent-hover); }
+
+    /* Form */
+    .contact-form-wrap {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--brand-fg);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: var(--canvas);
+      border: 1.5px solid var(--panel-border);
+      border-radius: var(--radius-sm);
+      padding: 0.6875rem 0.9rem;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--brand-fg);
+      width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      min-height: 44px;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--fg-muted); }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(3,116,206,0.12);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-submit { width: 100%; }
+
+    .form-message {
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: none;
+      margin-top: 0.75rem;
+    }
+
+    .form-message.success {
+      background: rgba(20,181,137,0.1);
+      border: 1px solid rgba(20,181,137,0.3);
+      color: #0d8a67;
+      display: block;
+    }
+
+    .form-message.error {
+      background: rgba(239,68,68,0.08);
+      border: 1px solid rgba(239,68,68,0.25);
+      color: #dc2626;
+      display: block;
+    }
+
+    @media (max-width: 860px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* =============================================
+       GLOBAL BACKGROUND ENVIRONMENT
+    ============================================= */
+    .env-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background: var(--brand-bg);
+    }
+
+    .env-layer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 10%, rgba(3,116,206,0.025) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 90%, rgba(20,181,137,0.02) 0%, transparent 50%);
+      animation: envDrift 60s ease-in-out -15s infinite alternate;
+    }
+
+    @keyframes envDrift {
+      from { opacity: 0.6; }
+      to { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .env-layer::after { animation: none; }
+    }
+
+    /* =============================================
+       SECTION SEPARATORS
+    ============================================= */
+    .sep {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--panel-border), transparent);
+    }
+
+    /* =============================================
+       UTILITY
+    ============================================= */
+    .accent { color: var(--brand-accent); }
+    .text-center { text-align: center; }
+
+    /* =============================================
+       REDUCED MOTION
+    ============================================= */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .page-hero-kicker,
+      .page-hero h1,
+      .page-hero-lede,
+      .page-hero-actions,
+      .hero-urgency { opacity: 1; transform: none; animation: none; }
+      .hero-particles { display: none; }
+    }
+  </style>
+<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+</head>
+<body>
+<!-- lpb-header:start — edit partials/header.html, not this block -->
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: transparent;
+      transition: background 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+    #nav.scrolled {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.08), 0 4px 24px rgba(0,0,0,0.06);
+    }
+    #nav .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    #nav .nav-logo-slot {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      margin-right: auto;
+      text-decoration: none;
+    }
+    #nav .nav-logo-slot [data-lpb-logo] {
+      display: block;
+    }
+    #nav .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    #nav .nav-links > li {
+      position: relative;
+    }
+    #nav .nav-links > li > a,
+    #nav .nav-links > li > button {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      letter-spacing: -0.01em;
+    }
+    #nav .nav-links > li > a:hover,
+    #nav .nav-links > li > button:hover {
+      color: var(--brand-accent, #0374ce);
+      background: rgba(3,116,206,0.07);
+    }
+    #nav .nav-links > li > a.nav-active,
+    #nav .nav-links > li > button.nav-active {
+      color: var(--brand-accent, #0374ce);
+    }
+    #nav .nav-chevron {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      flex-shrink: 0;
+      transition: transform 0.22s ease;
+    }
+    #nav .nav-links > li.open > button .nav-chevron {
+      transform: rotate(180deg);
+    }
+    #nav .nav-cta {
+      margin-left: 18px;
+      flex-shrink: 0;
+    }
+    #nav .nav-cta a {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 22px;
+      background: var(--brand-accent, #0374ce);
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      letter-spacing: -0.01em;
+    }
+    #nav .nav-cta a:hover {
+      background: var(--brand-accent-2, #14b589);
+      transform: translateY(-1px);
+    }
+
+    /* Dropdown */
+    #nav .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      min-width: 240px;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 12px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+      padding: 8px;
+      list-style: none;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #nav .nav-links > li.open .nav-dropdown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    #nav .nav-dropdown li a {
+      display: block;
+      padding: 10px 16px;
+      font-size: 0.875rem;
+      font-weight: 450;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: color 0.18s ease, background 0.18s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      letter-spacing: -0.01em;
+    }
+    #nav .nav-dropdown li a:hover {
+      color: var(--brand-accent, #0374ce);
+      background: rgba(3,116,206,0.07);
+    }
+    #nav .nav-dropdown li a.nav-active {
+      color: var(--brand-accent, #0374ce);
+      background: rgba(3,116,206,0.05);
+    }
+
+    /* Mobile toggle */
+    #nav .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 8px;
+      margin-left: 12px;
+      transition: background 0.2s ease;
+    }
+    #nav .nav-hamburger:hover {
+      background: rgba(0,0,0,0.06);
+    }
+    #nav .nav-hamburger span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--brand-fg, #111111);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    #nav.mobile-open .nav-hamburger span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    #nav.mobile-open .nav-hamburger span:nth-child(2) {
+      opacity: 0;
+    }
+    #nav.mobile-open .nav-hamburger span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile drawer */
+    #nav .nav-mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      overflow-y: auto;
+      padding: 24px 24px 48px;
+      border-top: 1px solid rgba(0,0,0,0.07);
+    }
+    #nav.mobile-open .nav-mobile-drawer {
+      display: block;
+    }
+    #nav .nav-mobile-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    #nav .nav-mobile-links > li > a,
+    #nav .nav-mobile-links > li > button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 14px 4px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      letter-spacing: -0.01em;
+      transition: color 0.18s ease;
+    }
+    #nav .nav-mobile-links > li > a:hover,
+    #nav .nav-mobile-links > li > button:hover {
+      color: var(--brand-accent, #0374ce);
+    }
+    #nav .nav-mobile-links > li > a.nav-active,
+    #nav .nav-mobile-links > li > button.nav-active {
+      color: var(--brand-accent, #0374ce);
+    }
+    #nav .nav-mobile-sub {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 16px;
+      display: none;
+    }
+    #nav .nav-mobile-links > li.mob-open .nav-mobile-sub {
+      display: block;
+    }
+    #nav .nav-mobile-sub li a {
+      display: block;
+      padding: 11px 4px;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: rgba(17,17,17,0.72);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      transition: color 0.18s ease;
+    }
+    #nav .nav-mobile-sub li a:hover {
+      color: var(--brand-accent, #0374ce);
+    }
+    #nav .nav-mobile-sub li a.nav-active {
+      color: var(--brand-accent, #0374ce);
+    }
+    #nav .nav-mobile-cta {
+      margin-top: 28px;
+    }
+    #nav .nav-mobile-cta a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      background: var(--brand-accent, #0374ce);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 10px;
+      text-decoration: none;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      transition: background 0.2s ease;
+    }
+    #nav .nav-mobile-cta a:hover {
+      background: var(--brand-accent-2, #14b589);
+    }
+
+    @media (max-width: 1024px) {
+      #nav .nav-links,
+      #nav .nav-cta {
+        display: none;
+      }
+      #nav .nav-hamburger {
+        display: flex;
+      }
+    }
+    @media (min-width: 1025px) {
+      #nav .nav-mobile-drawer {
+        display: none !important;
+      }
+    }
+  </style>
+
+  <div class="nav-inner">
+    <a class="nav-logo-slot" href="/" aria-label="Home">
+      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/mobius.png" alt="MOBIUS+ logo" style="max-height:40px;width:auto;object-fit:contain;display:block" loading="lazy">
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li>
+        <a href="/platform">Platform</a>
+      </li>
+      <li>
+        <button aria-haspopup="true" aria-expanded="false">
+          Solutions
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="/solutions">All Solutions</a></li>
+          <li><a href="/solutions-oems">OEMs</a></li>
+          <li><a href="/solutions-battery-manufacturers">Battery Manufacturers</a></li>
+          <li><a href="/solutions-energy-storage">Energy Storage</a></li>
+          <li><a href="/solutions-fleets">Fleets</a></li>
+          <li><a href="/solutions-finance-insurance">Finance &amp; Insurance</a></li>
+          <li><a href="/solutions-recycling-secondlife">Recycling &amp; Second Life</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="/compliance">Compliance</a>
+      </li>
+      <li>
+        <a href="/insights">Insights</a>
+      </li>
+      <li>
+        <a href="/about">About</a>
+      </li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="/contact">Get in Touch</a>
+    </div>
+
+    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-drawer">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div class="nav-mobile-drawer" id="nav-mobile-drawer" role="dialog" aria-label="Navigation menu">
+    <ul class="nav-mobile-links" role="list">
+      <li>
+        <a href="/platform">Platform</a>
+      </li>
+      <li>
+        <button aria-haspopup="true" aria-expanded="false">
+          Solutions
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="width:16px;height:16px;">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-mobile-sub" role="list">
+          <li><a href="/solutions">All Solutions</a></li>
+          <li><a href="/solutions-oems">OEMs</a></li>
+          <li><a href="/solutions-battery-manufacturers">Battery Manufacturers</a></li>
+          <li><a href="/solutions-energy-storage">Energy Storage</a></li>
+          <li><a href="/solutions-fleets">Fleets</a></li>
+          <li><a href="/solutions-finance-insurance">Finance &amp; Insurance</a></li>
+          <li><a href="/solutions-recycling-secondlife">Recycling &amp; Second Life</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="/compliance">Compliance</a>
+      </li>
+      <li>
+        <a href="/insights">Insights</a>
+      </li>
+      <li>
+        <a href="/about">About</a>
+      </li>
+    </ul>
+    <div class="nav-mobile-cta">
+      <a href="/contact">Get in Touch</a>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var nav = document.getElementById('nav');
+      if (!nav) return;
+
+      // Scroll behavior
+      function onScroll() {
+        if (window.scrollY > 20) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Active link detection
+      var path = window.location.pathname.replace(/\/$/, '') || '/';
+      var allLinks = nav.querySelectorAll('a[href]');
+      allLinks.forEach(function(link) {
+        var href = link.getAttribute('href').replace(/\/$/, '') || '/';
+        if (href === path) {
+          link.classList.add('nav-active');
+        }
+      });
+
+      // Desktop dropdown toggle
+      var desktopDropdownItems = nav.querySelectorAll('.nav-links > li');
+      desktopDropdownItems.forEach(function(li) {
+        var btn = li.querySelector(':scope > button');
+        var dropdown = li.querySelector('.nav-dropdown');
+        if (!btn || !dropdown) return;
+
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          var isOpen = li.classList.contains('open');
+          // Close all
+          desktopDropdownItems.forEach(function(other) {
+            other.classList.remove('open');
+            var ob = other.querySelector(':scope > button');
+            if (ob) ob.setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            li.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      document.addEventListener('click', function() {
+        desktopDropdownItems.forEach(function(li) {
+          li.classList.remove('open');
+          var btn = li.querySelector(':scope > button');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Mobile hamburger
+      var hamburger = nav.querySelector('.nav-hamburger');
+      if (hamburger) {
+        hamburger.addEventListener('click', function() {
+          var isOpen = nav.classList.toggle('mobile-open');
+          hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+      }
+
+      // Mobile sub-toggles
+      var mobileItems = nav.querySelectorAll('.nav-mobile-links > li');
+      mobileItems.forEach(function(li) {
+        var btn = li.querySelector(':scope > button');
+        var sub = li.querySelector('.nav-mobile-sub');
+        if (!btn || !sub) return;
+        btn.addEventListener('click', function() {
+          var isOpen = li.classList.toggle('mob-open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          // Rotate chevron
+          var chev = btn.querySelector('.nav-chevron');
+          if (chev) chev.style.transform = isOpen ? 'rotate(180deg)' : '';
+        });
+      });
+
+      // Close mobile nav on link click
+      var mobileLinks = nav.querySelectorAll('.nav-mobile-drawer a');
+      mobileLinks.forEach(function(link) {
+        link.addEventListener('click', function() {
+          nav.classList.remove('mobile-open');
+          if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        });
+      });
+    })();
+  </script>
+</nav>
+<!-- lpb-header:end -->
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="env-layer" aria-hidden="true"></div>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ========== HERO ========== -->
+    <section id="home-hero" class="page-hero" aria-label="Hero: Battery Lifecycle Intelligence">
+      <div class="page-hero-bg" aria-hidden="true">
+        <img src="assets/hero-battery-network.jpg" alt="" loading="eager" fetchpriority="high">
+      </div>
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+
+      <!-- floating particles -->
+      <div class="hero-particles" aria-hidden="true" id="heroParticles"></div>
+
+      <div class="page-hero-content">
+        <div class="container">
+          <div class="page-hero-inner">
+            <div class="hero-urgency" role="note" aria-label="Regulatory deadline notice">
+              <span class="dot" aria-hidden="true"></span>
+              EU Battery Passport Deadline: 18 February 2027
+            </div>
+
+            <p class="page-hero-kicker">Enterprise Battery Lifecycle Intelligence</p>
+
+            <h1>Battery Lifecycle Intelligence<br>for the <span class="accent-word">Enterprise</span></h1>
+
+            <p class="page-hero-lede">
+              MOBIUS+ connects battery data across the full lifecycle — from manufacturing through operation, second life, and recycling — into a single, persistent, compliance-ready intelligence platform. Built by Tata Elxsi. Purpose-built for the battery economy.
+            </p>
+
+            <div class="page-hero-actions">
+              <a href="#contact" class="btn btn-primary">Schedule a Consultation</a>
+              <a href="#home-platform-overview" class="btn btn-outline-light">Explore the Platform</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MARQUEE ========== -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+
+    <!-- ========== MARKET CONTEXT ========== -->
+    <section id="home-market-context" class="stats-band" aria-labelledby="stats-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker reveal">Market Scale</span>
+          <h2 class="section-heading reveal" id="stats-heading">The Battery Economy Is Already at Scale</h2>
+          <p class="section-lede reveal">Battery lifecycle intelligence is not a future requirement. The assets, the obligations, and the financial exposure are present now.</p>
+        </div>
+
+        <div class="stats-grid reveal-group">
+          <div class="stat-card reveal">
+            <div class="stat-number">20M+</div>
+            <div class="stat-label">Electric Cars Sold in 2025</div>
+            <p class="stat-desc">Over 20 million electric cars were sold in 2025, each carrying a battery asset whose condition, history, and compliance status will increasingly determine its residual value and regulatory standing.</p>
+            <span class="stat-source">Source: IEA, Global EV Outlook 2026</span>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-number">~1.2 TWh</div>
+            <div class="stat-label">EV Battery Deployed in 2025</div>
+            <p class="stat-desc">Approximately 1.2 terawatt-hours of EV battery capacity entered service in 2025 alone — a volume that demands structured lifecycle tracking, not spreadsheet-level record-keeping.</p>
+            <span class="stat-source">Source: IEA, Global EV Outlook 2026</span>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-number">108 GW</div>
+            <div class="stat-label">New Battery Storage Added in 2025</div>
+            <p class="stat-desc">108 gigawatts of new battery energy storage capacity was added globally in 2025, creating immediate demand for asset-level traceability, risk monitoring, and compliance documentation.</p>
+            <span class="stat-source">Source: IEA, Global Energy Review 2026</span>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-number">18 Feb 2027</div>
+            <div class="stat-label">EU Battery Passport Deadline</div>
+            <p class="stat-desc">Regulation (EU) 2023/1542 mandates digital battery passports for EV and industrial batteries placed on the EU market from this date. Organizations without infrastructure in place today face compressing timelines.</p>
+            <span class="stat-source">Source: Regulation (EU) 2023/1542</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROBLEM STATEMENT ========== -->
+    <section id="home-problem" class="problem-section" aria-labelledby="problem-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker reveal">The Problem</span>
+          <h2 class="section-heading reveal" id="problem-heading">Battery Data Is Fragmented.<br>The Consequences Are Not.</h2>
+        </div>
+
+        <div class="problem-intro reveal">
+          <p>Across the battery economy, data exists in disconnected pockets — inside OEM systems, BMS platforms, fleet management tools, and service records that never communicate with one another. When a battery asset changes ownership, geography, or application, its verifiable history is typically lost at the transition point.</p>
+          <p>This is not a data quality problem in the conventional sense. It is a structural absence: there is no persistent identity for the battery asset, no mechanism for carrying a complete, trusted record across organizational boundaries, and no shared infrastructure that all parties in a battery's lifecycle can read from and write to.</p>
+          <p>The cost of that absence is distributed across every segment that touches a battery.</p>
+        </div>
+
+        <div class="problem-grid reveal-group">
+          <!-- Card 1 -->
+          <div class="problem-card reveal">
+            <div class="problem-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3>Automotive &amp; EV OEMs</h3>
+            <p>EU Battery Passport obligations arrive in February 2027 with no structured data infrastructure currently in place across most programs. Warranty decisions are made without full battery evidence.</p>
+          </div>
+          <!-- Card 2 -->
+          <div class="problem-card reveal">
+            <div class="problem-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+            </div>
+            <h3>Battery &amp; Cell Manufacturers</h3>
+            <p>Manufacturing data — the most complete record a battery ever has — is captured internally but rarely persists beyond the factory gate. Compliance reporting for Regulation (EU) 2023/1542 requires that data to be structured, accessible, and portable.</p>
+          </div>
+          <!-- Card 3 -->
+          <div class="problem-card reveal">
+            <div class="problem-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3>BESS Asset Owners &amp; Operators</h3>
+            <p>Battery safety and risk signals are difficult to surface at scale across heterogeneous storage portfolios. Without cross-boundary traceability, operators cannot substantiate asset condition for insurance, refinancing, or end-of-life disposition.</p>
+          </div>
+          <!-- Card 4 -->
+          <div class="problem-card reveal">
+            <div class="problem-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4a1 1 0 011 1v8a1 1 0 01-1 1H9"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <h3>Commercial EV Fleets</h3>
+            <p>Fleet operators accumulate battery performance data inside closed systems with no way to surface that data for residual value assessments, warranty claims, or second-life routing. As batteries age, the absence of a verifiable history compounds at every transaction.</p>
+          </div>
+          <!-- Card 5 -->
+          <div class="problem-card reveal">
+            <div class="problem-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Battery Finance &amp; Insurance</h3>
+            <p>Lenders, lessors, and insurers cannot independently verify battery condition or history. The result is increased risk pricing, conservative loan-to-value ratios, and capital costs that limit the growth of battery-backed financing markets.</p>
+          </div>
+          <!-- Card 6 -->
+          <div class="problem-card reveal">
+            <div class="problem-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+            </div>
+            <h3>Second-Life &amp; Recycling Operators</h3>
+            <p>Second-life and recycling decisions are made with incomplete or absent first-life data, reducing efficiency and economic recovery. Without a connected record from first life, grading, repurposing, and materials recovery are all operating below their potential.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PLATFORM OVERVIEW ========== -->
+    <section id="home-platform-overview" class="platform-section" aria-labelledby="platform-heading">
+      <div class="container">
+        <div class="platform-layout">
+          <div>
+            <span class="section-kicker reveal">The Platform</span>
+            <h2 class="section-heading reveal" id="platform-heading">One Platform. The Full Lifecycle.</h2>
+            <div class="platform-intro reveal">
+              <p>MOBIUS+ is the enterprise battery lifecycle intelligence platform that connects manufacturing data, operational telemetry, ownership transitions, and end-of-life workflows into a single, persistent, queryable record for every battery asset.</p>
+              <p>The platform spans all four stages of a battery's commercial life — manufacturing, operation, second life, and recycling — without requiring that all parties operate within the same organizational system. Cross-boundary traceability is built into the architecture, not bolted on.</p>
+            </div>
+
+            <div class="platform-pillars reveal-group">
+              <div class="pillar-card reveal">
+                <div class="pillar-label">Comply</div>
+                <p>Meet EU Battery Regulation digital battery passport requirements and India Battery Aadhaar identification obligations with a compliance-ready data architecture designed for both markets.</p>
+              </div>
+              <div class="pillar-card reveal">
+                <div class="pillar-label">Optimize</div>
+                <p>Surface health, performance, risk, and lifecycle insights across battery fleets and storage portfolios through an analytics and intelligence layer that works with existing BMS and operational data sources.</p>
+              </div>
+              <div class="pillar-card reveal">
+                <div class="pillar-label">Trust</div>
+                <p>Give every counterparty in a battery transaction a verifiable, structured record of battery condition and history that does not depend on a single organization's internal reporting.</p>
+              </div>
+              <div class="pillar-card reveal">
+                <div class="pillar-label">Realize</div>
+                <p>Connect battery data to financial, insurance, leasing, and real-world asset use cases. Make the residual value, circularity potential, and sustainability profile of battery assets visible and actionable.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="platform-image-wrap reveal">
+            <img src="assets/platform-lifecycle-flow.jpg" alt="Battery lifecycle stages from manufacturing through operation, second life, and recycling connected by flowing data streams" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CAPABILITIES GRID ========== -->
+    <section id="home-capabilities-grid" class="capabilities-section" aria-labelledby="cap-heading">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-kicker reveal">Platform Capabilities</span>
+          <h2 class="section-heading reveal" id="cap-heading">Eight Core Capabilities.<br>One Connected Platform.</h2>
+          <p class="section-lede reveal">Each capability addresses a specific enterprise need and functions as part of a connected whole — not a collection of point tools.</p>
+        </div>
+
+        <div class="capabilities-grid reveal-group">
+          <div class="capability-card reveal">
+            <div class="capability-num">01</div>
+            <h3>Digital Battery Passport</h3>
+            <p>An evolving, structured battery record that captures regulatory and commercial data at every lifecycle stage, designed to meet EU Battery Regulation (Regulation (EU) 2023/1542) passport requirements.</p>
+            <a href="/platform" class="capability-link" aria-label="Learn more about Digital Battery Passport">Learn more <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="capability-card reveal">
+            <div class="capability-num">02</div>
+            <h3>Battery Digital Identity</h3>
+            <p>Persistent digital identity for every battery asset — across owners, operators, geographies, and applications — including readiness for India Battery Aadhaar identification requirements.</p>
+            <a href="/platform" class="capability-link" aria-label="Learn more about Battery Digital Identity">Learn more <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="capability-card reveal">
+            <div class="capability-num">03</div>
+            <h3>Battery Intelligence</h3>
+            <p>Analytics and intelligence layer surfacing battery health, performance trends, risk signals, and lifecycle insights from operational and historical data.</p>
+            <a href="/platform" class="capability-link" aria-label="Learn more about Battery Intelligence">Learn more <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="capability-card reveal">
+            <div class="capability-num">04</div>
+            <h3>Lifecycle Traceability</h3>
+            <p>Battery information that follows the asset beyond organizational boundaries — across supply chain partners, operators, second-life handlers, and recyclers — without losing continuity at transition points.</p>
+            <a href="/platform" class="capability-link" aria-label="Learn more about Lifecycle Traceability">Learn more <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="capability-card reveal">
+            <div class="capability-num">05</div>
+            <h3>Asset Value &amp; RWA Enablement</h3>
+            <p>Makes physical battery asset value more transparent and verifiable to support financing, insurance, leasing, and real-world asset tokenization use cases.</p>
+            <a href="/platform" class="capability-link" aria-label="Learn more about Asset Value and RWA">Learn more <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="capability-card reveal">
+            <div class="capability-num">06</div>
+            <h3>Battery Safety &amp; Risk</h3>
+            <p>Surfaces emerging battery risk signals across heterogeneous fleets, storage portfolios, and manufacturing contexts before they become operational or financial events.</p>
+            <a href="/platform" class="capability-link" aria-label="Learn more about Battery Safety and Risk">Learn more <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="capability-card reveal">
+            <div class="capability-num">07</div>
+            <h3>Warranty Management</h3>
+            <p>Connects lifecycle data to warranty event analysis and claim substantiation, reducing exposure to unjustified claims while supporting legitimate ones with structured evidence.</p>
+            <a href="/platform" class="capability-link" aria-label="Learn more about Warranty Management">Learn more <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="capability-card reveal">
+            <div class="capability-num">08</div>
+            <h3>Circularity</h3>
+            <p>Connects end-of-first-life battery information to recovery, repurposing, and recycling workflows — making second-life grading and materials recovery more efficient and economically sound.</p>
+            <a href="/platform" class="capability-link" aria-label="Learn more about Circularity">Learn more <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== AUDIENCE SEGMENTS ========== -->
+    <section id="home-audience-segments" class="audience-section" aria-labelledby="audience-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker reveal">Who It's For</span>
+          <h2 class="section-heading reveal" id="audience-heading">Built for Every Stakeholder<br>in the Battery Economy</h2>
+          <p class="section-lede reveal">Battery lifecycle intelligence has different meanings depending on where you sit in the value chain. MOBIUS+ addresses those differences without fragmenting the underlying data record.</p>
+        </div>
+
+        <div class="audience-layout">
+          <nav class="audience-tabs" aria-label="Audience segments" role="tablist">
+            <button class="audience-tab active" role="tab" aria-selected="true" aria-controls="tab-oem" id="btn-oem">Automotive &amp; EV OEMs</button>
+            <button class="audience-tab" role="tab" aria-selected="false" aria-controls="tab-mfr" id="btn-mfr">Battery Manufacturers</button>
+            <button class="audience-tab" role="tab" aria-selected="false" aria-controls="tab-bess" id="btn-bess">BESS Operators</button>
+            <button class="audience-tab" role="tab" aria-selected="false" aria-controls="tab-fleet" id="btn-fleet">Commercial EV Fleets</button>
+            <button class="audience-tab" role="tab" aria-selected="false" aria-controls="tab-baas" id="btn-baas">Battery-as-a-Service</button>
+            <button class="audience-tab" role="tab" aria-selected="false" aria-controls="tab-finance" id="btn-finance">Finance &amp; Insurance</button>
+            <button class="audience-tab" role="tab" aria-selected="false" aria-controls="tab-recycle" id="btn-recycle">Second-Life &amp; Recycling</button>
+          </nav>
+
+          <div class="audience-panels">
+            <div class="audience-panel active" id="tab-oem" role="tabpanel" aria-labelledby="btn-oem">
+              <h3>Automotive &amp; EV OEMs</h3>
+              <p>EU Battery Passport compliance by February 2027 requires structured manufacturing and operational data that most current systems do not produce in a portable, regulation-ready format. MOBIUS+ provides the Digital Battery Passport infrastructure and persistent battery identity layer OEMs need to meet Regulation (EU) 2023/1542 — and to support warranty management and second-life value realization downstream.</p>
+              <div class="audience-panel-image">
+                <img src="assets/battery-stakeholders.jpg" alt="Battery economy value chain spanning OEM manufacturing, fleet operations, energy storage, and recycling" loading="lazy">
+              </div>
+            </div>
+            <div class="audience-panel" id="tab-mfr" role="tabpanel" aria-labelledby="btn-mfr">
+              <h3>Battery &amp; Cell Manufacturers</h3>
+              <p>Manufacturing is where the most complete battery data is generated. MOBIUS+ captures that data at origin, structures it to regulatory specifications, and makes it available as a persistent record that travels with the battery through every subsequent ownership stage. India Battery Aadhaar readiness is built into the platform for manufacturers operating in or supplying to the Indian market.</p>
+            </div>
+            <div class="audience-panel" id="tab-bess" role="tabpanel" aria-labelledby="btn-bess">
+              <h3>BESS Asset Owners and Operators</h3>
+              <p>Battery energy storage portfolios require asset-level health monitoring, risk signal detection, and documentation that can support insurance underwriting, refinancing, and regulatory reporting. MOBIUS+ connects BESS operational data to lifecycle traceability and risk intelligence without requiring replacement of existing BMS infrastructure.</p>
+            </div>
+            <div class="audience-panel" id="tab-fleet" role="tabpanel" aria-labelledby="btn-fleet">
+              <h3>Commercial EV Fleets</h3>
+              <p>Fleet operators need battery performance records that survive beyond the closed systems where they are generated — for residual value assessments, warranty substantiation, and second-life routing decisions. MOBIUS+ provides the persistent battery identity and lifecycle traceability that makes those records portable and credible to external parties.</p>
+            </div>
+            <div class="audience-panel" id="tab-baas" role="tabpanel" aria-labelledby="btn-baas">
+              <h3>Battery Swapping &amp; Battery-as-a-Service Operators</h3>
+              <p>BaaS and swapping models depend on knowing the condition and history of every battery in circulation, across every user and location it has served. MOBIUS+ maintains asset-level visibility as batteries move through the swapping ecosystem, connecting operational data to identity and traceability records that do not break at each swap event.</p>
+            </div>
+            <div class="audience-panel" id="tab-finance" role="tabpanel" aria-labelledby="btn-finance">
+              <h3>Battery Finance &amp; Insurance</h3>
+              <p>Lenders, lessors, and insurers need independent, verifiable records of battery condition and history to price risk accurately and extend capital to battery-backed assets on commercially viable terms. MOBIUS+ makes battery health, maintenance history, and lifecycle provenance transparent to financial counterparties — supporting financing, insurance underwriting, and real-world asset use cases.</p>
+            </div>
+            <div class="audience-panel" id="tab-recycle" role="tabpanel" aria-labelledby="btn-recycle">
+              <h3>Second-Life &amp; Recycling Operators</h3>
+              <p>The economic case for second-life repurposing depends on the quality and completeness of first-life data. MOBIUS+ connects first-life battery records to end-of-life workflows, giving second-life graders and recyclers the structured information they need to make efficient, evidence-based disposition decisions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== DIFFERENTIATORS ========== -->
+    <section id="home-differentiators" class="differentiators-section" aria-labelledby="diff-heading">
+      <div class="container">
+        <div class="diff-layout">
+          <div class="diff-sticky">
+            <span class="section-kicker reveal">Why MOBIUS+</span>
+            <h2 class="section-heading reveal" id="diff-heading">Structurally Different.<br>By Design.</h2>
+            <p class="section-lede reveal">Several platforms claim to address battery data. MOBIUS+ is structurally different in ways that matter for enterprise deployment at the scale and complexity the battery economy now demands.</p>
+            <div class="reveal" style="margin-top: var(--space-md);">
+              <div class="diff-image">
+                <img src="assets/tata-elxsi-engineering.jpg" alt="Engineering team reviewing battery system architecture in a modern Tata Elxsi technology design studio" loading="lazy">
+              </div>
+            </div>
+          </div>
+
+          <div class="diff-list reveal-group">
+            <div class="diff-item reveal">
+              <h3>Tata Elxsi Engineering Depth</h3>
+              <p>MOBIUS+ is a product of Tata Elxsi, one of India's foremost technology and design engineering organizations. That parentage brings engineering rigor, domain expertise in automotive and energy systems, and institutional accountability to every layer of the platform.</p>
+            </div>
+            <div class="diff-item reveal">
+              <h3>Purpose-Built for the Battery Economy</h3>
+              <p>MOBIUS+ is not a generic IoT or asset management platform adapted for batteries. Every data model, every integration pattern, and every compliance workflow was designed with batteries specifically — their chemistry, their lifecycle stages, their regulatory obligations, and their financial characteristics.</p>
+            </div>
+            <div class="diff-item reveal">
+              <h3>Persistent Battery Identity</h3>
+              <p>The digital identity of a battery asset in MOBIUS+ is not tied to a single owner, system, or geography. It persists across every ownership transition, operator change, and application shift — which is precisely what cross-boundary traceability requires.</p>
+            </div>
+            <div class="diff-item reveal">
+              <h3>Cross-Boundary Lifecycle Traceability</h3>
+              <p>Most enterprise data platforms are designed to operate within a single organization's boundary. MOBIUS+ is designed to follow battery information across those boundaries — connecting manufacturers, OEMs, operators, service providers, second-life handlers, and recyclers into a shared, structured record.</p>
+            </div>
+            <div class="diff-item reveal">
+              <h3>Compliance-Ready Architecture</h3>
+              <p>The platform is built to support EU Battery Regulation (Regulation (EU) 2023/1542) digital battery passport requirements and India Battery Aadhaar identification obligations — not as a reporting add-on, but as a core architectural property.</p>
+            </div>
+            <div class="diff-item reveal">
+              <h3>Asset Value and RWA Enablement</h3>
+              <p>MOBIUS+ connects battery lifecycle data to the financial use cases that determine how capital flows into the battery economy — financing, insurance underwriting, leasing, and real-world asset tokenization. Operational data and financial data are connected, not siloed.</p>
+            </div>
+            <div class="diff-item reveal">
+              <h3>Integration-First Design</h3>
+              <p>MOBIUS+ is designed to work within existing battery ecosystems — connecting to OEM systems, BMS platforms, ERP, fleet management tools, and third-party platforms through a structured API and integration layer. It does not require wholesale replacement of infrastructure already in place.</p>
+            </div>
+            <div class="diff-item reveal">
+              <h3>Full Lifecycle Coverage in a Single Platform</h3>
+              <p>Manufacturing, operation, second life, and recycling are all within scope — in a single connected platform, not a collection of point products that must be integrated separately.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== COMPLIANCE CALLOUT ========== -->
+    <section id="home-compliance-urgency" class="compliance-section" aria-labelledby="compliance-heading">
+      <div class="compliance-bg-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="compliance-layout">
+          <div class="compliance-content">
+            <span class="section-kicker reveal">Regulatory Urgency</span>
+            <h2 class="section-heading reveal" id="compliance-heading">The Compliance Clock<br>Is Running</h2>
+            <div class="compliance-body reveal">
+              <p>Regulation (EU) 2023/1542 — the EU Battery Regulation — mandates digital battery passports for electric vehicle and industrial batteries placed on the EU market from 18 February 2027. That is a fixed statutory deadline, not a voluntary target.</p>
+              <p>A digital battery passport is not a document. It is a structured, queryable, persistent data record that must capture information across manufacturing, supply chain, operational, and end-of-life dimensions — and make it accessible to regulators, operators, and downstream parties in a standardized format. Building that record retroactively, without infrastructure in place during active production and operation, is not a viable path.</p>
+              <p>In India, Battery Aadhaar requirements introduce a persistent identification framework for battery assets that manufacturers and operators will need to support. MOBIUS+ includes Battery Aadhaar readiness as part of its digital identity infrastructure, designed for the Indian market's emerging requirements.</p>
+              <p>Organizations that begin structured data collection and compliance architecture work now will be in a materially different position in February 2027 than those who defer. MOBIUS+ exists to close that gap — with a platform that handles both EU and India compliance obligations within a single connected architecture.</p>
+            </div>
+            <div class="compliance-cta-wrap reveal">
+              <a href="#contact" class="btn btn-primary">Request a Readiness Assessment</a>
+            </div>
+          </div>
+
+          <div class="compliance-image-col">
+            <div class="compliance-image-wrap reveal">
+              <img src="assets/compliance-clock.jpg" alt="Precision countdown clock representing the EU Battery Passport regulatory deadline of February 2027" loading="lazy">
+            </div>
+            <div class="compliance-deadline-box reveal" role="note" aria-label="EU Battery Passport deadline">
+              <div class="deadline-label">EU Battery Passport Mandatory From</div>
+              <div class="deadline-date">18 February 2027</div>
+              <div class="deadline-sub">Regulation (EU) 2023/1542</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA BAND ========== -->
+    <section id="home-cta-band" class="cta-band" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-band-inner">
+          <span class="section-kicker reveal">Get Started</span>
+          <h2 class="section-heading reveal" id="cta-heading">Start the Conversation</h2>
+          <p class="cta-band-body reveal">
+            Whether you are an OEM preparing for the EU Battery Passport deadline, a battery manufacturer building identity infrastructure for India's emerging requirements, an energy storage operator seeking asset-level intelligence, a fleet manager looking to establish verifiable battery records, a financial institution seeking independent condition verification, or a recycler that needs first-life data to make second-life decisions — MOBIUS+ is built for the problem you are solving.
+          </p>
+          <div class="cta-band-actions reveal">
+            <a href="#contact" class="btn btn-primary">Schedule a Consultation</a>
+            <a href="#contact" class="btn btn-outline-light">Request a Readiness Assessment</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT SECTION ========== -->
+    <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-info">
+            <span class="section-kicker reveal">Contact</span>
+            <h2 class="section-heading reveal" id="contact-heading">Get in Touch</h2>
+            <p class="reveal">Tell us your organization, your market, and your area of interest — Digital Battery Passport, Battery Aadhaar, battery intelligence, lifecycle traceability, warranty and risk, circularity, asset value and RWA, or enterprise integration — and we will begin with what matters most to you.</p>
+            <div class="reveal">
+              <div class="contact-detail">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <a href="mailto:products@tataelxsi.co.in">products@tataelxsi.co.in</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap reveal">
+            <form id="contactForm" novalidate aria-label="Contact form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="f-name">Name</label>
+                  <input type="text" id="f-name" name="name" placeholder="Your name" autocomplete="name">
+                </div>
+                <div class="form-group">
+                  <label for="f-email">Email</label>
+                  <input type="email" id="f-email" name="email" placeholder="you@organization.com" autocomplete="email" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="f-phone">Phone</label>
+                  <input type="tel" id="f-phone" name="phone" placeholder="+1 (555) 000-0000" autocomplete="tel">
+                </div>
+                <div class="form-group">
+                  <label for="f-company">Company</label>
+                  <input type="text" id="f-company" name="company" placeholder="Organization name" autocomplete="organization">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="f-message">Message</label>
+                <textarea id="f-message" name="message" placeholder="Tell us your area of interest, your market, and what you're looking to achieve with MOBIUS+"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary form-submit">Send Message</button>
+              <div class="form-message" id="formMessage" role="alert" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MAIN SCRIPT -->
+  <script>
+    // =============================================
+    // MARQUEE
+    // =============================================
+    try {
+      const items = [
+        'Digital Battery Passport',
+        'EU Battery Regulation',
+        'Battery Aadhaar',
+        'Lifecycle Traceability',
+        'Battery Intelligence',
+        'Asset Value & RWA',
+        'Warranty Management',
+        'Circularity',
+        'BESS Operations',
+        'Fleet Battery Records',
+        'Battery Finance',
+        'Second-Life Grading',
+      ];
+
+      const track = document.getElementById('marqueeTrack');
+      if (track) {
+        const doubled = [...items, ...items];
+        doubled.forEach(text => {
+          const item = document.createElement('div');
+          item.className = 'marquee-item';
+          item.innerHTML = `<span class="dot" aria-hidden="true"></span>${text}`;
+          track.appendChild(item);
+        });
+      }
+    } catch(e) {}
+
+    // =============================================
+    // HERO PARTICLES
+    // =============================================
+    try {
+      const container = document.getElementById('heroParticles');
+      if (container) {
+        for (let i = 0; i < 20; i++) {
+          const p = document.createElement('span');
+          p.style.cssText = `
+            left:${Math.random()*100}%;
+            top:${Math.random()*100}%;
+            --dur:${7 + Math.random()*8}s;
+            --delay:-${Math.random()*10}s;
+            width:${1 + Math.random()*2}px;
+            height:${1 + Math.random()*2}px;
+            opacity:${0.3 + Math.random()*0.4};
+          `;
+          container.appendChild(p);
+        }
+      }
+    } catch(e) {}
+
+    // =============================================
+    // INTERSECTION OBSERVER — REVEAL
+    // =============================================
+    try {
+      const revealEls = document.querySelectorAll('.reveal');
+      const revealGroups = document.querySelectorAll('.reveal-group');
+
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        revealEls.forEach(el => obs.observe(el));
+
+        const groupObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              groupObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.05 });
+
+        revealGroups.forEach(g => groupObs.observe(g));
+      } else {
+        revealEls.forEach(el => el.classList.add('in'));
+        revealGroups.forEach(g => g.classList.add('in'));
+      }
+    } catch(e) {}
+
+    // =============================================
+    // AUDIENCE TABS
+    // =============================================
+    try {
+      const tabs = document.querySelectorAll('.audience-tab');
+      const panels = document.querySelectorAll('.audience-panel');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('aria-controls');
+          if (!target) return;
+
+          tabs.forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          panels.forEach(p => p.classList.remove('active'));
+
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          const panel = document.getElementById(target);
+          if (panel) panel.classList.add('active');
+        });
+      });
+    } catch(e) {}
+
+    // =============================================
+    // PAUSE ANIMATIONS ON HIDDEN TAB
+    // =============================================
+    try {
+      const pauseClass = 'paused';
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          document.body.classList.add(pauseClass);
+        } else {
+          document.body.classList.remove(pauseClass);
+        }
+      });
+    } catch(e) {}
+  </script>
+
+  <!-- CONTACT FORM SCRIPT — isolated per OPERATING MODE -->
+  <script>
+    (function() {
+      const PROJECT_ID = "mobius";
+
+      try {
+        const form = document.getElementById('contactForm');
+        const msgEl = document.getElementById('formMessage');
+
+        if (!form || !msgEl) return;
+
+        form.addEventListener('submit', async function(e) {
+          e.preventDefault();
+
+          const name = (form.querySelector('#f-name') || {}).value || '';
+          const email = (form.querySelector('#f-email') || {}).value || '';
+          const phone = (form.querySelector('#f-phone') || {}).value || '';
+          const company = (form.querySelector('#f-company') || {}).value || '';
+          const message = (form.querySelector('#f-message') || {}).value || '';
+
+          if (!email) {
+            msgEl.className = 'form-message error';
+            msgEl.textContent = 'Please enter your email address.';
+            return;
+          }
+
+          const submitBtn = form.querySelector('[type="submit"]');
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+          }
+
+          msgEl.className = 'form-message';
+          msgEl.textContent = '';
+
+          try {
+            const res = await fetch('https://studio.forgegrowth.agency/api/leads', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ projectId: PROJECT_ID, name, email, phone, company, message })
+            });
+
+            if (res.ok) {
+              msgEl.className = 'form-message success';
+              msgEl.textContent = 'Thank you. We will be in touch shortly.';
+              form.reset();
+            } else {
+              let errText = 'Something went wrong. Please try again or email us directly.';
+              try {
+                const data = await res.json();
+                if (data && data.error) errText = data.error;
+              } catch(_) {}
+              msgEl.className = 'form-message error';
+              msgEl.textContent = errText;
+            }
+          } catch(err) {
+            msgEl.className = 'form-message error';
+            msgEl.textContent = 'Could not send your message. Please email us at products@tataelxsi.co.in';
+          }
+
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Message';
+          }
+        });
+      } catch(e) {}
+    })();
+  </script>
+
+  <style>
+    body.paused *, body.paused *::before, body.paused *::after {
+      animation-play-state: paused !important;
+    }
+  </style>
+
+<!-- lpb-footer:start — edit partials/footer.html, not this block -->
+<footer id="footer">
+  <style>
+    #footer {
+      background: #0d1117;
+      color: rgba(255,255,255,0.72);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      padding: 72px 32px 36px;
+      position: relative;
+      overflow-x: clip;
+    }
+    #footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--brand-accent, #0374ce) 30%, var(--brand-accent-2, #14b589) 70%, transparent);
+      opacity: 0.6;
+    }
+    #footer .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    #footer .footer-top {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    #footer .footer-brand-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    #footer .footer-logo-slot {
+      display: block;
+    }
+    #footer .footer-tagline {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.52);
+      max-width: 300px;
+    }
+    #footer .footer-contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    #footer .footer-contact-items a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.56);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.18s ease;
+    }
+    #footer .footer-contact-items a:hover {
+      color: var(--brand-accent, #0374ce);
+    }
+    #footer .footer-nav-col h4 {
+      font-family: var(--font-display, 'Sora', system-ui, sans-serif);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.35);
+      margin: 0 0 20px 0;
+    }
+    #footer .footer-nav-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #footer .footer-nav-col ul li a {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      transition: color 0.18s ease;
+      display: inline-block;
+    }
+    #footer .footer-nav-col ul li a:hover {
+      color: rgba(255,255,255,0.95);
+    }
+    #footer .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 32px;
+    }
+    #footer .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+    #footer .footer-legal-nav {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+    #footer .footer-legal-nav span {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    @media (max-width: 1024px) {
+      #footer .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+      #footer .footer-brand-col {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 600px) {
+      #footer {
+        padding: 56px 24px 32px;
+      }
+      #footer .footer-top {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      #footer .footer-brand-col {
+        grid-column: auto;
+      }
+      #footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <!-- Brand col -->
+      <div class="footer-brand-col">
+        <span class="footer-logo-slot"><img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/mobius.png" alt="MOBIUS+ logo" style="max-height:32px;width:auto;object-fit:contain;display:block" loading="lazy"></span>
+        <p class="footer-tagline">Intelligent battery intelligence for every stage of the EV lifecycle — from manufacturing to second life.</p>
+        <div class="footer-contact-items">
+          <a href="mailto:products@tataelxsi.co.in">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="1" y="3" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M1 4.5l6 4 6-4" stroke="currentColor" stroke-width="1.3"/></svg>
+            products@tataelxsi.co.in
+          </a>
+        </div>
+      </div>
+
+      <!-- Platform col -->
+      <div class="footer-nav-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="/platform">Overview</a></li>
+          <li><a href="/compliance">Compliance</a></li>
+          <li><a href="/insights">Insights</a></li>
+        </ul>
+      </div>
+
+      <!-- Solutions col -->
+      <div class="footer-nav-col">
+        <h4>Solutions</h4>
+        <ul>
+          <li><a href="/solutions-oems">OEMs</a></li>
+          <li><a href="/solutions-battery-manufacturers">Battery Manufacturers</a></li>
+          <li><a href="/solutions-energy-storage">Energy Storage</a></li>
+          <li><a href="/solutions-fleets">Fleets</a></li>
+          <li><a href="/solutions-finance-insurance">Finance &amp; Insurance</a></li>
+          <li><a href="/solutions-recycling-secondlife">Recycling &amp; Second Life</a></li>
+        </ul>
+      </div>
+
+      <!-- Company col -->
+      <div class="footer-nav-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/insights">Insights</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; <span id="footer-year"></span> Tata Elxsi. All rights reserved.</p>
+      <nav class="footer-legal-nav" aria-label="Legal">
+        <span>Battery intelligence built for the future of mobility.</span>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    })();
+  </script>
+</footer>
+<!-- lpb-footer:end -->
+</body>
+</html>

@@ -1,0 +1,2563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="hero-lock">
+@media (max-width: 640px) {
+
+      .page-hero { min-height: 100svh; }
+
+      .page-hero h1 { font-size: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+      .page-hero-kicker,
+      .page-hero h1,
+      .page-hero-lede,
+      .page-hero-actions,
+      .hero-urgency { opacity: 1; transform: none; animation: none; }
+}
+
+
+
+    /* =============================================
+       HERO SECTION
+    ============================================= */
+    .page-hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      padding: calc(var(--space-2xl) + 80px) 0 var(--space-2xl);
+      overflow: hidden;
+    }
+
+
+
+    .page-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: var(--space-md);
+      opacity: 0;
+      animation: heroFadeUp 0.8s var(--ease-out) 0.25s forwards;
+    }
+
+
+
+    .page-hero h1 .accent-word {
+      color: var(--brand-accent);
+    }
+
+
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+
+    .page-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+
+
+    .page-hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        110deg,
+        rgba(5, 10, 24, 0.90) 0%,
+        rgba(5, 10, 24, 0.75) 50%,
+        rgba(3, 60, 110, 0.55) 100%
+      );
+    }
+
+
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+
+
+    .page-hero-inner {
+      max-width: 760px;
+    }
+
+
+
+    .page-hero-kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent-2);
+      margin-bottom: var(--space-md);
+      opacity: 0;
+      animation: heroFadeUp 0.8s var(--ease-out) 0.1s forwards;
+    }
+
+
+
+    .page-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      opacity: 0;
+      animation: heroFadeUp 0.8s var(--ease-out) 0.55s forwards;
+    }
+
+@keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: none; }
+    }
+</style>
+
+<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insights — MOBIUS+ Battery Lifecycle Intelligence</title>
+  <meta name="description" content="Perspectives on battery regulation, lifecycle intelligence, digital battery passports, EU Battery Regulation compliance, and the emerging battery economy — from the MOBIUS+ team at Tata Elxsi.">
+  <meta name="theme-color" content="#0374ce">
+  <meta property="og:title" content="Insights — MOBIUS+ Battery Lifecycle Intelligence">
+  <meta property="og:description" content="Perspectives on battery regulation, lifecycle intelligence, digital battery passports, EU Battery Regulation compliance, and the emerging battery economy.">
+  <meta property="og:image" content="assets/hero-insights-thinking.jpg">
+  <!-- DEPLOY STEP: replace with absolute live URL -->
+  <meta property="og:url" content="">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230374ce'/><rect x='8' y='11' width='12' height='10' rx='2' fill='none' stroke='%23fff' stroke-width='2'/><rect x='20' y='14' width='3' height='4' rx='1' fill='%23fff'/><rect x='10' y='14' width='8' height='2' rx='1' fill='%230374ce'/><rect x='10' y='17' width='5' height='2' rx='1' fill='%230374ce'/></svg>" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =============================================
+       TOKENS & RESET
+    ============================================= */
+    :root {
+      --brand-bg: #ffffff;
+      --brand-fg: #111111;
+      --brand-accent: #0374ce;
+      --brand-accent-2: #14b589;
+      --brand-accent-hover: #025fa8;
+      --brand-accent-muted: rgba(3,116,206,0.12);
+      --brand-surface: #f5f7fa;
+      --brand-surface-2: #eef1f6;
+      --brand-border: rgba(3,116,206,0.15);
+      --brand-fg-muted: #5a6577;
+      --brand-fg-secondary: #374151;
+
+      --font-display: 'Sora', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+
+      --radius: 10px;
+      --radius-lg: 16px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+      --container: 1200px;
+      --header-h: 72px;
+
+      --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+      --shadow-card-hover: 0 8px 32px rgba(3,116,206,0.12), 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      overflow-x: clip;
+      background: var(--brand-bg);
+      color: var(--brand-fg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      opacity: 0;
+      animation: pageIn 0.5s var(--ease-out) 0.05s forwards;
+    }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    img, svg, video { max-width: 100%; height: auto; }
+
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+        animation-delay: 0ms !important;
+        transition-delay: 0ms !important;
+      }
+      body { opacity: 1; transform: none; }
+    }
+
+    /* =============================================
+       LAYOUT HELPERS
+    ============================================= */
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .container { padding-inline: 40px; }
+    }
+
+    @media (min-width: 1200px) {
+      .container { padding-inline: 48px; }
+    }
+
+    /* =============================================
+       SKIP LINK
+    ============================================= */
+    .skip-link {
+      position: fixed;
+      top: -100%;
+      left: 16px;
+      z-index: 9999;
+      background: var(--brand-accent);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      transition: top 0.2s var(--ease-out);
+    }
+    .skip-link:focus { top: 16px; }
+
+    /* =============================================
+       BUTTONS
+    ============================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background 0.2s var(--ease-out),
+                  color 0.2s var(--ease-out),
+                  border-color 0.2s var(--ease-out),
+                  box-shadow 0.2s var(--ease-out),
+                  transform 0.2s var(--ease-out);
+      text-shadow: none;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: none; }
+
+    @media (pointer: coarse) {
+      .btn { min-height: 44px; }
+    }
+
+    .btn-primary {
+      background: var(--brand-accent);
+      color: #fff;
+      border-color: var(--brand-accent);
+    }
+    .btn-primary:hover {
+      background: var(--brand-accent-hover);
+      border-color: var(--brand-accent-hover);
+      box-shadow: 0 4px 16px rgba(3,116,206,0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--brand-accent);
+      border-color: var(--brand-accent);
+    }
+    .btn-outline:hover {
+      background: var(--brand-accent-muted);
+    }
+
+    .btn-outline-light {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border-color: rgba(255,255,255,0.4);
+      backdrop-filter: blur(8px);
+    }
+    .btn-outline-light:hover {
+      background: rgba(255,255,255,0.22);
+      border-color: rgba(255,255,255,0.7);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--brand-accent);
+      border-color: transparent;
+      padding-inline: 8px;
+    }
+    .btn-ghost:hover {
+      background: var(--brand-accent-muted);
+    }
+
+    /* =============================================
+       HERO — PAGE-HERO SKELETON (mandatory)
+    ============================================= */
+    .page-hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 90vh;
+      padding-top: calc(var(--header-h) + 48px);
+      padding-bottom: 80px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .page-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .page-hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(to bottom,
+          rgba(5, 10, 24, 0.72) 0%,
+          rgba(5, 10, 24, 0.55) 50%,
+          rgba(5, 10, 24, 0.75) 100%);
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .page-hero-inner {
+      max-width: 760px;
+    }
+
+    .page-hero-kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 20px;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.12;
+      color: #fff;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .page-hero h1 .accent-word {
+      color: var(--brand-accent);
+    }
+
+    .page-hero-lede {
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      color: rgba(255,255,255,0.82);
+      line-height: 1.72;
+      max-width: 65ch;
+      margin-bottom: 36px;
+    }
+
+    .page-hero-body {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.8;
+      max-width: 65ch;
+      margin-bottom: 36px;
+    }
+
+    .page-hero-body + .page-hero-body {
+      margin-top: -20px;
+    }
+
+    .page-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Urgency badge */
+    .hero-urgency {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(3,116,206,0.18);
+      border: 1px solid rgba(3,116,206,0.4);
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.9);
+      letter-spacing: 0.03em;
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-urgency .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-accent-2);
+      flex-shrink: 0;
+      animation: pulse-dot 2s ease-in-out -0.6s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-urgency .dot { animation: none; }
+    }
+
+    /* Hero particles */
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      opacity: 0;
+      animation: particle-drift linear infinite;
+    }
+
+    @keyframes particle-drift {
+      0%   { opacity: 0;    transform: translateY(0) scale(0.5); }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.3; }
+      100% { opacity: 0;    transform: translateY(-120px) scale(1.2); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-particle { animation: none; opacity: 0; }
+    }
+
+    /* =============================================
+       SECTION SHARED STYLES
+    ============================================= */
+    section { position: relative; }
+
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 12px;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--brand-fg);
+      margin-bottom: 16px;
+    }
+
+    .section-lede {
+      font-size: 1.0625rem;
+      color: var(--brand-fg-secondary);
+      line-height: 1.72;
+      max-width: 62ch;
+    }
+
+    .section-header {
+      margin-bottom: 48px;
+    }
+
+    /* Entrance animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal.delay-1 { transition-delay: 0.08s; }
+    .reveal.delay-2 { transition-delay: 0.16s; }
+    .reveal.delay-3 { transition-delay: 0.24s; }
+    .reveal.delay-4 { transition-delay: 0.32s; }
+    .reveal.delay-5 { transition-delay: 0.40s; }
+
+    .reveal.in.delay-1 { transition-delay: 0.08s; }
+    .reveal.in.delay-2 { transition-delay: 0.16s; }
+    .reveal.in.delay-3 { transition-delay: 0.24s; }
+    .reveal.in.delay-4 { transition-delay: 0.32s; }
+    .reveal.in.delay-5 { transition-delay: 0.40s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* =============================================
+       MARQUEE STRIP
+    ============================================= */
+    .marquee-strip {
+      background: var(--brand-fg);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 14px 0;
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      animation: marquee-scroll 44s linear infinite;
+    }
+
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 32px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .marquee-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      flex-shrink: 0;
+    }
+
+    /* =============================================
+       INSIGHTS LISTING SECTION
+    ============================================= */
+    .insights-listing-section {
+      padding: 96px 0 112px;
+      background: var(--brand-bg);
+    }
+
+    .insights-listing-section .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 56px;
+    }
+
+    .insights-listing-section .section-header-text {
+      flex: 1 1 320px;
+    }
+
+    /* Filter bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 48px;
+      padding: 0;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 100px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1.5px solid var(--brand-border);
+      background: transparent;
+      color: var(--brand-fg-secondary);
+      transition: background 0.2s var(--ease-out),
+                  color 0.2s var(--ease-out),
+                  border-color 0.2s var(--ease-out);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--brand-accent);
+      color: #fff;
+      border-color: var(--brand-accent);
+    }
+
+    @media (pointer: coarse) {
+      .filter-btn { min-height: 44px; }
+    }
+
+    /* Article grid */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .articles-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .articles-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .article-card {
+      background: var(--brand-bg);
+      border: 1.5px solid var(--brand-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: box-shadow 0.3s var(--ease-out),
+                  border-color 0.3s var(--ease-out),
+                  transform 0.3s var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .article-card:hover {
+      box-shadow: var(--shadow-card-hover);
+      border-color: rgba(3,116,206,0.3);
+      transform: translateY(-3px);
+    }
+
+    .article-card-thumb {
+      position: relative;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      background: var(--brand-surface);
+    }
+
+    .article-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease-out);
+    }
+
+    .article-card:hover .article-card-thumb img {
+      transform: scale(1.04);
+    }
+
+    .article-card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(3,116,206,0.9);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+      backdrop-filter: blur(6px);
+    }
+
+    .article-card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .article-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .article-card-date {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--brand-fg-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .article-card-sep {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--brand-fg-muted);
+      flex-shrink: 0;
+    }
+
+    .article-card-read {
+      font-family: var(--font-body);
+      font-size: 12px;
+      color: var(--brand-fg-muted);
+    }
+
+    .article-card-title {
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--brand-fg);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+      transition: color 0.2s var(--ease-out);
+    }
+
+    .article-card:hover .article-card-title {
+      color: var(--brand-accent);
+    }
+
+    .article-card-excerpt {
+      font-size: 0.9rem;
+      color: var(--brand-fg-secondary);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 20px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .article-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brand-accent);
+      transition: gap 0.2s var(--ease-out), color 0.2s var(--ease-out);
+      margin-top: auto;
+    }
+
+    .article-card:hover .article-card-link {
+      gap: 10px;
+      color: var(--brand-accent-hover);
+    }
+
+    .article-card-link svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease-out);
+    }
+
+    .article-card:hover .article-card-link svg {
+      transform: translateX(3px);
+    }
+
+    /* Featured article card (first item, full-width on mobile, 2-col on desktop) */
+    @media (min-width: 960px) {
+      .article-card.featured {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        max-height: 340px;
+      }
+
+      .article-card.featured .article-card-thumb {
+        aspect-ratio: unset;
+        width: 42%;
+        flex-shrink: 0;
+      }
+
+      .article-card.featured .article-card-body {
+        padding: 32px 36px;
+      }
+
+      .article-card.featured .article-card-title {
+        font-size: 1.375rem;
+      }
+
+      .article-card.featured .article-card-excerpt {
+        -webkit-line-clamp: 4;
+      }
+    }
+
+    /* Empty state */
+    .articles-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 80px 24px;
+      border: 1.5px dashed var(--brand-border);
+      border-radius: var(--radius-lg);
+      background: var(--brand-surface);
+    }
+
+    .articles-empty-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--brand-accent-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .articles-empty-icon svg {
+      width: 26px;
+      height: 26px;
+      color: var(--brand-accent);
+    }
+
+    .articles-empty h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--brand-fg);
+      margin-bottom: 10px;
+    }
+
+    .articles-empty p {
+      font-size: 0.9375rem;
+      color: var(--brand-fg-secondary);
+      max-width: 44ch;
+      margin: 0 auto 24px;
+      line-height: 1.65;
+    }
+
+    /* Newsletter teaser inside listing */
+    .newsletter-teaser {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, var(--brand-accent) 0%, #025fa8 100%);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .newsletter-teaser-text h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .newsletter-teaser-text p {
+      font-size: 0.9375rem;
+      color: rgba(255,255,255,0.8);
+      max-width: 48ch;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-input {
+      flex: 1 1 220px;
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      border: 1.5px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      backdrop-filter: blur(8px);
+    }
+
+    .newsletter-input::placeholder { color: rgba(255,255,255,0.55); }
+
+    .newsletter-input:focus {
+      border-color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.18);
+    }
+
+    .newsletter-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--brand-accent);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .newsletter-submit:hover {
+      background: rgba(255,255,255,0.9);
+      transform: translateY(-1px);
+    }
+
+    @media (pointer: coarse) {
+      .newsletter-submit { min-height: 44px; }
+    }
+
+    /* =============================================
+       TOPIC COVERAGE BELT
+    ============================================= */
+    .topics-belt {
+      background: var(--brand-surface);
+      border-top: 1px solid var(--brand-border);
+      border-bottom: 1px solid var(--brand-border);
+      padding: 72px 0;
+    }
+
+    .topics-belt .section-heading {
+      font-size: clamp(1.3rem, 2vw, 1.75rem);
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      margin-top: 40px;
+      border: 1.5px solid var(--brand-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .topics-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 960px) {
+      .topics-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .topic-cell {
+      background: var(--brand-bg);
+      padding: 24px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: background 0.2s var(--ease-out);
+      position: relative;
+    }
+
+    .topic-cell::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 0;
+      border-right: 1px solid var(--brand-border);
+      border-bottom: 1px solid var(--brand-border);
+      pointer-events: none;
+    }
+
+    .topic-cell:hover {
+      background: var(--brand-accent-muted);
+    }
+
+    .topic-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--brand-accent-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .topic-icon svg {
+      width: 18px;
+      height: 18px;
+      color: var(--brand-accent);
+    }
+
+    .topic-name {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--brand-fg);
+      line-height: 1.35;
+      padding-top: 6px;
+    }
+
+    /* =============================================
+       CONTACT SECTION
+    ============================================= */
+    .contact-section {
+      padding: 96px 0 112px;
+      background: var(--brand-fg);
+      color: #fff;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    @media (min-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+      }
+    }
+
+    .contact-info .section-label {
+      color: rgba(255,255,255,0.5);
+    }
+
+    .contact-info .section-heading {
+      color: #fff;
+    }
+
+    .contact-info .section-lede {
+      color: rgba(255,255,255,0.65);
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .contact-detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9375rem;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .contact-detail-row svg {
+      width: 16px;
+      height: 16px;
+      color: var(--brand-accent);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .contact-form-wrap {
+      background: rgba(255,255,255,0.05);
+      border: 1.5px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 7px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      background: rgba(255,255,255,0.07);
+      border: 1.5px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      color: #fff;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: rgba(255,255,255,0.3);
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--brand-accent);
+      background: rgba(3,116,206,0.08);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 480px) {
+      .form-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .form-status {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-family: var(--font-body);
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      background: rgba(20,181,137,0.15);
+      border: 1.5px solid rgba(20,181,137,0.4);
+      color: var(--brand-accent-2);
+    }
+
+    .form-status.error {
+      display: block;
+      background: rgba(220,53,69,0.12);
+      border: 1.5px solid rgba(220,53,69,0.3);
+      color: #fc8181;
+    }
+
+    /* =============================================
+       SPLIT BAND (mandatory skeleton)
+    ============================================= */
+    .split-band {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 768px) {
+      .split-band {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .split-image-col {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 240px;
+    }
+
+    .split-image-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .split-content-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* =============================================
+       DECORATIVE BACKGROUND LAYER
+    ============================================= */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .bg-layer-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(3,116,206,0.04) 0%, transparent 70%);
+      top: 10%;
+      right: -100px;
+      animation: bg-drift 60s ease-in-out -15s infinite alternate;
+    }
+
+    @keyframes bg-drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(-60px, 80px) scale(1.1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-layer-glow { animation: none; }
+    }
+
+    /* =============================================
+       FOCUS STYLES
+    ============================================= */
+    :focus-visible {
+      outline: 2px solid var(--brand-accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* =============================================
+       RESPONSIVE UTILITIES
+    ============================================= */
+    @media (max-height: 560px) {
+      .hero-particles { display: none; }
+    }
+  </style>
+<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+</head>
+<body>
+<!-- lpb-header:start — edit partials/header.html, not this block -->
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: transparent;
+      transition: background 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+    #nav.scrolled {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.08), 0 4px 24px rgba(0,0,0,0.06);
+    }
+    #nav .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    #nav .nav-logo-slot {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      margin-right: auto;
+      text-decoration: none;
+    }
+    #nav .nav-logo-slot [data-lpb-logo] {
+      display: block;
+    }
+    #nav .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    #nav .nav-links > li {
+      position: relative;
+    }
+    #nav .nav-links > li > a,
+    #nav .nav-links > li > button {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      letter-spacing: -0.01em;
+    }
+    #nav .nav-links > li > a:hover,
+    #nav .nav-links > li > button:hover {
+      color: var(--brand-accent, #0374ce);
+      background: rgba(3,116,206,0.07);
+    }
+    #nav .nav-links > li > a.nav-active,
+    #nav .nav-links > li > button.nav-active {
+      color: var(--brand-accent, #0374ce);
+    }
+    #nav .nav-chevron {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      flex-shrink: 0;
+      transition: transform 0.22s ease;
+    }
+    #nav .nav-links > li.open > button .nav-chevron {
+      transform: rotate(180deg);
+    }
+    #nav .nav-cta {
+      margin-left: 18px;
+      flex-shrink: 0;
+    }
+    #nav .nav-cta a {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 22px;
+      background: var(--brand-accent, #0374ce);
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      letter-spacing: -0.01em;
+    }
+    #nav .nav-cta a:hover {
+      background: var(--brand-accent-2, #14b589);
+      transform: translateY(-1px);
+    }
+
+    /* Dropdown */
+    #nav .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      min-width: 240px;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 12px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+      padding: 8px;
+      list-style: none;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #nav .nav-links > li.open .nav-dropdown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    #nav .nav-dropdown li a {
+      display: block;
+      padding: 10px 16px;
+      font-size: 0.875rem;
+      font-weight: 450;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: color 0.18s ease, background 0.18s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      letter-spacing: -0.01em;
+    }
+    #nav .nav-dropdown li a:hover {
+      color: var(--brand-accent, #0374ce);
+      background: rgba(3,116,206,0.07);
+    }
+    #nav .nav-dropdown li a.nav-active {
+      color: var(--brand-accent, #0374ce);
+      background: rgba(3,116,206,0.05);
+    }
+
+    /* Mobile toggle */
+    #nav .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 8px;
+      margin-left: 12px;
+      transition: background 0.2s ease;
+    }
+    #nav .nav-hamburger:hover {
+      background: rgba(0,0,0,0.06);
+    }
+    #nav .nav-hamburger span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--brand-fg, #111111);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    #nav.mobile-open .nav-hamburger span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    #nav.mobile-open .nav-hamburger span:nth-child(2) {
+      opacity: 0;
+    }
+    #nav.mobile-open .nav-hamburger span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile drawer */
+    #nav .nav-mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      overflow-y: auto;
+      padding: 24px 24px 48px;
+      border-top: 1px solid rgba(0,0,0,0.07);
+    }
+    #nav.mobile-open .nav-mobile-drawer {
+      display: block;
+    }
+    #nav .nav-mobile-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    #nav .nav-mobile-links > li > a,
+    #nav .nav-mobile-links > li > button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 14px 4px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      letter-spacing: -0.01em;
+      transition: color 0.18s ease;
+    }
+    #nav .nav-mobile-links > li > a:hover,
+    #nav .nav-mobile-links > li > button:hover {
+      color: var(--brand-accent, #0374ce);
+    }
+    #nav .nav-mobile-links > li > a.nav-active,
+    #nav .nav-mobile-links > li > button.nav-active {
+      color: var(--brand-accent, #0374ce);
+    }
+    #nav .nav-mobile-sub {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 16px;
+      display: none;
+    }
+    #nav .nav-mobile-links > li.mob-open .nav-mobile-sub {
+      display: block;
+    }
+    #nav .nav-mobile-sub li a {
+      display: block;
+      padding: 11px 4px;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: rgba(17,17,17,0.72);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      transition: color 0.18s ease;
+    }
+    #nav .nav-mobile-sub li a:hover {
+      color: var(--brand-accent, #0374ce);
+    }
+    #nav .nav-mobile-sub li a.nav-active {
+      color: var(--brand-accent, #0374ce);
+    }
+    #nav .nav-mobile-cta {
+      margin-top: 28px;
+    }
+    #nav .nav-mobile-cta a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      background: var(--brand-accent, #0374ce);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 10px;
+      text-decoration: none;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      transition: background 0.2s ease;
+    }
+    #nav .nav-mobile-cta a:hover {
+      background: var(--brand-accent-2, #14b589);
+    }
+
+    @media (max-width: 1024px) {
+      #nav .nav-links,
+      #nav .nav-cta {
+        display: none;
+      }
+      #nav .nav-hamburger {
+        display: flex;
+      }
+    }
+    @media (min-width: 1025px) {
+      #nav .nav-mobile-drawer {
+        display: none !important;
+      }
+    }
+  </style>
+
+  <div class="nav-inner">
+    <a class="nav-logo-slot" href="/" aria-label="Home">
+      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/mobius.png" alt="MOBIUS+ logo" style="max-height:40px;width:auto;object-fit:contain;display:block" loading="lazy">
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li>
+        <a href="/platform">Platform</a>
+      </li>
+      <li>
+        <button aria-haspopup="true" aria-expanded="false">
+          Solutions
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="/solutions">All Solutions</a></li>
+          <li><a href="/solutions-oems">OEMs</a></li>
+          <li><a href="/solutions-battery-manufacturers">Battery Manufacturers</a></li>
+          <li><a href="/solutions-energy-storage">Energy Storage</a></li>
+          <li><a href="/solutions-fleets">Fleets</a></li>
+          <li><a href="/solutions-finance-insurance">Finance &amp; Insurance</a></li>
+          <li><a href="/solutions-recycling-secondlife">Recycling &amp; Second Life</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="/compliance">Compliance</a>
+      </li>
+      <li>
+        <a href="/insights">Insights</a>
+      </li>
+      <li>
+        <a href="/about">About</a>
+      </li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="/contact">Get in Touch</a>
+    </div>
+
+    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-drawer">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div class="nav-mobile-drawer" id="nav-mobile-drawer" role="dialog" aria-label="Navigation menu">
+    <ul class="nav-mobile-links" role="list">
+      <li>
+        <a href="/platform">Platform</a>
+      </li>
+      <li>
+        <button aria-haspopup="true" aria-expanded="false">
+          Solutions
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="width:16px;height:16px;">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-mobile-sub" role="list">
+          <li><a href="/solutions">All Solutions</a></li>
+          <li><a href="/solutions-oems">OEMs</a></li>
+          <li><a href="/solutions-battery-manufacturers">Battery Manufacturers</a></li>
+          <li><a href="/solutions-energy-storage">Energy Storage</a></li>
+          <li><a href="/solutions-fleets">Fleets</a></li>
+          <li><a href="/solutions-finance-insurance">Finance &amp; Insurance</a></li>
+          <li><a href="/solutions-recycling-secondlife">Recycling &amp; Second Life</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="/compliance">Compliance</a>
+      </li>
+      <li>
+        <a href="/insights">Insights</a>
+      </li>
+      <li>
+        <a href="/about">About</a>
+      </li>
+    </ul>
+    <div class="nav-mobile-cta">
+      <a href="/contact">Get in Touch</a>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var nav = document.getElementById('nav');
+      if (!nav) return;
+
+      // Scroll behavior
+      function onScroll() {
+        if (window.scrollY > 20) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Active link detection
+      var path = window.location.pathname.replace(/\/$/, '') || '/';
+      var allLinks = nav.querySelectorAll('a[href]');
+      allLinks.forEach(function(link) {
+        var href = link.getAttribute('href').replace(/\/$/, '') || '/';
+        if (href === path) {
+          link.classList.add('nav-active');
+        }
+      });
+
+      // Desktop dropdown toggle
+      var desktopDropdownItems = nav.querySelectorAll('.nav-links > li');
+      desktopDropdownItems.forEach(function(li) {
+        var btn = li.querySelector(':scope > button');
+        var dropdown = li.querySelector('.nav-dropdown');
+        if (!btn || !dropdown) return;
+
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          var isOpen = li.classList.contains('open');
+          // Close all
+          desktopDropdownItems.forEach(function(other) {
+            other.classList.remove('open');
+            var ob = other.querySelector(':scope > button');
+            if (ob) ob.setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            li.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      document.addEventListener('click', function() {
+        desktopDropdownItems.forEach(function(li) {
+          li.classList.remove('open');
+          var btn = li.querySelector(':scope > button');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Mobile hamburger
+      var hamburger = nav.querySelector('.nav-hamburger');
+      if (hamburger) {
+        hamburger.addEventListener('click', function() {
+          var isOpen = nav.classList.toggle('mobile-open');
+          hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+      }
+
+      // Mobile sub-toggles
+      var mobileItems = nav.querySelectorAll('.nav-mobile-links > li');
+      mobileItems.forEach(function(li) {
+        var btn = li.querySelector(':scope > button');
+        var sub = li.querySelector('.nav-mobile-sub');
+        if (!btn || !sub) return;
+        btn.addEventListener('click', function() {
+          var isOpen = li.classList.toggle('mob-open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          // Rotate chevron
+          var chev = btn.querySelector('.nav-chevron');
+          if (chev) chev.style.transform = isOpen ? 'rotate(180deg)' : '';
+        });
+      });
+
+      // Close mobile nav on link click
+      var mobileLinks = nav.querySelectorAll('.nav-mobile-drawer a');
+      mobileLinks.forEach(function(link) {
+        link.addEventListener('click', function() {
+          nav.classList.remove('mobile-open');
+          if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        });
+      });
+    })();
+  </script>
+</nav>
+<!-- lpb-header:end -->
+
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Background environment layer -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-layer-glow"></div>
+  </div>
+
+  <!-- SHARED HEADER INJECTED HERE -->
+
+  <main id="main" tabindex="-1">
+
+    <!-- ==========================================
+         HERO
+    =========================================== -->
+    <section id="insights-hero" class="page-hero" aria-label="Insights: Thinking Clearly About the Battery Economy">
+      <div class="page-hero-bg" aria-hidden="true">
+        <img
+          src="assets/hero-insights-thinking.jpg"
+          alt=""
+          loading="eager"
+          fetchpriority="high">
+      </div>
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-particles" aria-hidden="true" id="heroParticles"></div>
+
+      <div class="page-hero-content">
+        <div class="container">
+          <div class="page-hero-inner">
+            <div class="hero-urgency" role="note" aria-label="Regulatory deadline notice">
+              <span class="dot" aria-hidden="true"></span>
+              EU Battery Passport Deadline: 18 February 2027
+            </div>
+
+            <p class="page-hero-kicker">MOBIUS+ Thought Leadership</p>
+
+            <h1>Thinking Clearly About the <span class="accent-word">Battery Economy</span></h1>
+
+            <p class="page-hero-lede">
+              Battery regulation, lifecycle traceability, and asset intelligence are moving from emerging topics to immediate obligations. The infrastructure required to manage, trace, and realize value from batteries at scale is not optional.
+            </p>
+
+            <p class="page-hero-body">
+              MOBIUS+ Insights publishes regulatory briefings, technical perspectives, and analytical commentary on compliance architecture, digital battery passport design, persistent battery identity, second-life data requirements, and the intersection of battery data with finance, insurance, and ESG reporting. Every piece is written to be useful to engineers, compliance leads, asset managers, and executives building battery strategy now.
+            </p>
+
+            <div class="page-hero-actions">
+              <a href="#insights-listing" class="btn btn-primary">Browse Articles</a>
+              <a href="/platform" class="btn btn-outline-light">Explore the Platform</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         MARQUEE STRIP
+    =========================================== -->
+    <div class="marquee-strip" aria-hidden="true" role="presentation">
+      <div class="marquee-track">
+        <!-- First copy -->
+        <span class="marquee-item"><span class="marquee-dot"></span>EU Battery Regulation</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Digital Battery Passport</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Lifecycle Traceability</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Battery Aadhaar</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>State of Health Reporting</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Second-Life Intelligence</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>ESG & Battery Data</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Compliance Architecture</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Asset Valuation</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Circular Economy</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>EV Fleet Management</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Battery Finance & Insurance</span>
+        <!-- Mirror copy for seamless loop -->
+        <span class="marquee-item"><span class="marquee-dot"></span>EU Battery Regulation</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Digital Battery Passport</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Lifecycle Traceability</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Battery Aadhaar</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>State of Health Reporting</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Second-Life Intelligence</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>ESG & Battery Data</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Compliance Architecture</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Asset Valuation</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Circular Economy</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>EV Fleet Management</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Battery Finance & Insurance</span>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         ARTICLES LISTING
+    =========================================== -->
+    <section id="insights-listing" class="insights-listing-section" aria-labelledby="listing-heading">
+      <div class="container">
+
+        <div class="section-header">
+          <div class="section-header-text">
+            <span class="section-label reveal">Articles &amp; Briefings</span>
+            <h2 id="listing-heading" class="section-heading reveal delay-1">Articles, Briefings, and Perspectives</h2>
+            <p class="section-lede reveal delay-2">Regulatory analysis, technical commentary, and lifecycle intelligence perspectives from the MOBIUS+ team. New content is added as the battery regulation landscape and market develop.</p>
+          </div>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="filter-bar reveal" role="group" aria-label="Filter articles by topic">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="regulation" type="button">Regulation</button>
+          <button class="filter-btn" data-filter="passport" type="button">Battery Passport</button>
+          <button class="filter-btn" data-filter="lifecycle" type="button">Lifecycle Intelligence</button>
+          <button class="filter-btn" data-filter="finance" type="button">Finance &amp; Insurance</button>
+          <button class="filter-btn" data-filter="circular" type="button">Circular Economy</button>
+        </div>
+
+        <!-- Articles grid — populated by JS; fallback empty state shown until content loads -->
+        <div class="articles-grid reveal delay-1" id="articlesGrid">
+
+          <!-- Empty / coming-soon state (shown when no articles are loaded) -->
+          <div class="articles-empty" id="articlesEmptyState">
+            <div class="articles-empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                <rect x="9" y="3" width="6" height="4" rx="1"/>
+                <path d="M9 12h6M9 16h4"/>
+              </svg>
+            </div>
+            <h3>Articles Coming Soon</h3>
+            <p>The MOBIUS+ Insights series is launching. Subscribe below to receive regulatory briefings and technical perspectives as they publish.</p>
+            <a href="#contact" class="btn btn-outline">Get Notified</a>
+          </div>
+
+          <!-- Newsletter teaser (always shown at end of grid) -->
+          <div class="newsletter-teaser reveal delay-3" id="newsletterTeaser" aria-label="Subscribe to MOBIUS+ Insights">
+            <div class="newsletter-teaser-text">
+              <h3>Stay Current on Battery Regulation</h3>
+              <p>Briefings on EU Battery Regulation, digital passport requirements, and market developments — direct to your inbox.</p>
+            </div>
+            <form class="newsletter-form" aria-label="Newsletter subscription" id="newsletterForm" novalidate>
+              <input
+                class="newsletter-input"
+                type="email"
+                placeholder="Work email address"
+                aria-label="Work email address"
+                autocomplete="email"
+                required
+                id="newsletterEmail">
+              <button type="submit" class="newsletter-submit">
+                Subscribe
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TOPICS COVERAGE BELT
+    =========================================== -->
+    <section class="topics-belt" aria-labelledby="topics-heading">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-label">Coverage Areas</span>
+          <h2 id="topics-heading" class="section-heading" style="max-width: 44ch;">The forces shaping battery lifecycle intelligence — covered in depth</h2>
+        </div>
+
+        <div class="topics-grid reveal delay-2">
+          <div class="topic-cell">
+            <div class="topic-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                <rect x="9" y="3" width="6" height="4" rx="1"/>
+                <path d="M9 12h6M9 16h4"/>
+              </svg>
+            </div>
+            <span class="topic-name">EU Battery Regulation</span>
+          </div>
+
+          <div class="topic-cell">
+            <div class="topic-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2"/>
+                <path d="M22 10H2M6 6V4M18 6V4"/>
+              </svg>
+            </div>
+            <span class="topic-name">Digital Battery Passport</span>
+          </div>
+
+          <div class="topic-cell">
+            <div class="topic-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+            </div>
+            <span class="topic-name">Lifecycle Traceability</span>
+          </div>
+
+          <div class="topic-cell">
+            <div class="topic-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <span class="topic-name">Persistent Battery Identity</span>
+          </div>
+
+          <div class="topic-cell">
+            <div class="topic-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+            <span class="topic-name">State of Health Analytics</span>
+          </div>
+
+          <div class="topic-cell">
+            <div class="topic-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 2H7a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V4a2 2 0 00-2-2z"/>
+                <path d="M12 18h.01"/>
+                <path d="M9 6h6M9 10h6M9 14h3"/>
+              </svg>
+            </div>
+            <span class="topic-name">India Battery Aadhaar</span>
+          </div>
+
+          <div class="topic-cell">
+            <div class="topic-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              </svg>
+            </div>
+            <span class="topic-name">Second-Life Data</span>
+          </div>
+
+          <div class="topic-cell">
+            <div class="topic-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M16 8l-4 4-4-4M12 12v4"/>
+              </svg>
+            </div>
+            <span class="topic-name">Circularity &amp; Recycling</span>
+          </div>
+
+          <div class="topic-cell">
+            <div class="topic-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <path d="M8 21h8M12 17v4"/>
+                <path d="M7 8l3 3 3-3 3 3"/>
+              </svg>
+            </div>
+            <span class="topic-name">ESG &amp; Reporting</span>
+          </div>
+
+          <div class="topic-cell">
+            <div class="topic-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+            </div>
+            <span class="topic-name">Compliance Architecture</span>
+          </div>
+
+          <div class="topic-cell">
+            <div class="topic-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3l18 18M10.5 10.677a2 2 0 002.823 2.823M4.157 7.07a8 8 0 0111.773 11.773M2 12C2 6.477 6.477 2 12 2"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+            <span class="topic-name">Finance &amp; Insurance</span>
+          </div>
+
+          <div class="topic-cell">
+            <div class="topic-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </div>
+            <span class="topic-name">EV Fleet &amp; Grid Storage</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CONTACT SECTION
+    =========================================== -->
+    <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-grid">
+
+          <div class="contact-info reveal">
+            <span class="section-label">Get in Touch</span>
+            <h2 id="contact-heading" class="section-heading" style="color:#fff;">
+              Talk to the <span style="color:var(--brand-accent);">MOBIUS+ Team</span>
+            </h2>
+            <p class="section-lede" style="color:rgba(255,255,255,0.65);">
+              Building battery strategy now? Schedule a consultation with our team on compliance readiness, lifecycle intelligence architecture, or digital battery passport implementation.
+            </p>
+
+            <div class="contact-details">
+              <div class="contact-detail-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <a href="mailto:products@tataelxsi.co.in" style="color:rgba(255,255,255,0.75); transition: color 0.2s;">products@tataelxsi.co.in</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap reveal delay-2">
+            <div id="contactFormWrap">
+              <form id="contactForm" novalidate aria-label="Contact MOBIUS+ Team">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="cf-name">Name</label>
+                    <input class="form-input" type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="cf-email">Email</label>
+                    <input class="form-input" type="email" id="cf-email" name="email" placeholder="Work email" autocomplete="email" required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="cf-phone">Phone</label>
+                    <input class="form-input" type="tel" id="cf-phone" name="phone" placeholder="Phone (optional)" autocomplete="tel">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="cf-company">Company</label>
+                    <input class="form-input" type="text" id="cf-company" name="company" placeholder="Your organisation" autocomplete="organization">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cf-message">Message</label>
+                  <textarea class="form-textarea" id="cf-message" name="message" placeholder="Tell us about your battery compliance or lifecycle intelligence needs…" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary form-submit" id="contactSubmitBtn">
+                  Send Message
+                </button>
+                <div class="form-status" id="contactFormStatus" role="alert" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SHARED FOOTER INJECTED HERE -->
+
+  <!-- =============================================
+       MAIN SCRIPT
+  ============================================= -->
+  <script>
+    try {
+      /* ---- Particle system ---- */
+      (function () {
+        const container = document.getElementById('heroParticles');
+        if (!container) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const COUNT = 28;
+        for (let i = 0; i < COUNT; i++) {
+          const p = document.createElement('div');
+          p.className = 'hero-particle';
+          const size = 1.5 + Math.random() * 3;
+          const left = 5 + Math.random() * 90;
+          const bottom = -20 + Math.random() * 60;
+          const dur = 7 + Math.random() * 14;
+          const delay = -(Math.random() * dur);
+          const opacity = 0.3 + Math.random() * 0.5;
+          p.style.cssText = `
+            width:${size}px; height:${size}px;
+            left:${left}%;
+            bottom:${bottom}%;
+            opacity:0;
+            animation-duration:${dur}s;
+            animation-delay:${delay}s;
+          `;
+          container.appendChild(p);
+        }
+      })();
+    } catch(e) {}
+
+    try {
+      /* ---- Scroll reveal ---- */
+      (function () {
+        const els = document.querySelectorAll('.reveal');
+        if (!els.length) return;
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          els.forEach(function(el) { el.classList.add('in'); });
+          return;
+        }
+
+        const io = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -48px 0px', threshold: 0.1 });
+
+        els.forEach(function(el) { io.observe(el); });
+      })();
+    } catch(e) {}
+
+    try {
+      /* ---- Filter bar (placeholder, fires when real articles are loaded) ---- */
+      (function () {
+        const bar = document.querySelector('.filter-bar');
+        if (!bar) return;
+        bar.addEventListener('click', function(e) {
+          const btn = e.target.closest('.filter-btn');
+          if (!btn) return;
+          bar.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+        });
+      })();
+    } catch(e) {}
+
+    try {
+      /* ---- Newsletter form (inline success, no real endpoint needed) ---- */
+      (function () {
+        const form = document.getElementById('newsletterForm');
+        if (!form) return;
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const emailEl = document.getElementById('newsletterEmail');
+          if (!emailEl) return;
+          const val = emailEl.value.trim();
+          if (!val || !val.includes('@')) {
+            emailEl.style.borderColor = 'rgba(220,53,69,0.6)';
+            emailEl.focus();
+            return;
+          }
+          emailEl.style.borderColor = '';
+          const btn = form.querySelector('.newsletter-submit');
+          if (btn) {
+            btn.textContent = 'Subscribed';
+            btn.disabled = true;
+            btn.style.opacity = '0.75';
+          }
+          emailEl.value = '';
+        });
+      })();
+    } catch(e) {}
+
+    try {
+      /* ---- Animation pause on hidden tab ---- */
+      (function () {
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) {
+            document.body.classList.add('paused');
+          } else {
+            document.body.classList.remove('paused');
+          }
+        });
+      })();
+    } catch(e) {}
+
+  </script>
+
+  <style>
+    body.paused *, body.paused *::before, body.paused *::after {
+      animation-play-state: paused !important;
+    }
+  </style>
+
+  <!-- =============================================
+       CONTACT FORM SCRIPT (isolated — see OPERATING MODE)
+  ============================================= -->
+  <script>
+    const PROJECT_ID = "mobius";
+
+    (function () {
+      const form = document.getElementById('contactForm');
+      const statusEl = document.getElementById('contactFormStatus');
+      const submitBtn = document.getElementById('contactSubmitBtn');
+
+      if (!form || !statusEl || !submitBtn) return;
+
+      function showStatus(type, msg) {
+        statusEl.className = 'form-status ' + type;
+        statusEl.textContent = msg;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const name    = (form.elements['name']    ? form.elements['name'].value.trim()    : '');
+        const email   = (form.elements['email']   ? form.elements['email'].value.trim()   : '');
+        const phone   = (form.elements['phone']   ? form.elements['phone'].value.trim()   : '');
+        const company = (form.elements['company'] ? form.elements['company'].value.trim() : '');
+        const message = (form.elements['message'] ? form.elements['message'].value.trim() : '');
+
+        if (!name || !email || !message) {
+          showStatus('error', 'Please fill in your name, email, and message.');
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+        statusEl.className = 'form-status';
+        statusEl.textContent = '';
+
+        fetch('https://studio.forgegrowth.agency/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            projectId: PROJECT_ID,
+            name: name,
+            email: email,
+            phone: phone,
+            company: company,
+            message: message
+          })
+        })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            return { ok: res.ok, data: data };
+          });
+        })
+        .then(function (result) {
+          if (result.ok) {
+            showStatus('success', 'Message sent. The MOBIUS+ team will be in touch shortly.');
+            form.reset();
+          } else {
+            const errMsg = (result.data && result.data.error) ? result.data.error : 'Something went wrong. Please try again or email us directly.';
+            showStatus('error', errMsg);
+          }
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Message';
+        })
+        .catch(function () {
+          showStatus('error', 'Could not reach the server. Please try again or email products@tataelxsi.co.in directly.');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Message';
+        });
+      });
+    })();
+  </script>
+
+<!-- lpb-footer:start — edit partials/footer.html, not this block -->
+<footer id="footer">
+  <style>
+    #footer {
+      background: #0d1117;
+      color: rgba(255,255,255,0.72);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      padding: 72px 32px 36px;
+      position: relative;
+      overflow-x: clip;
+    }
+    #footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--brand-accent, #0374ce) 30%, var(--brand-accent-2, #14b589) 70%, transparent);
+      opacity: 0.6;
+    }
+    #footer .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    #footer .footer-top {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    #footer .footer-brand-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    #footer .footer-logo-slot {
+      display: block;
+    }
+    #footer .footer-tagline {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.52);
+      max-width: 300px;
+    }
+    #footer .footer-contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    #footer .footer-contact-items a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.56);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.18s ease;
+    }
+    #footer .footer-contact-items a:hover {
+      color: var(--brand-accent, #0374ce);
+    }
+    #footer .footer-nav-col h4 {
+      font-family: var(--font-display, 'Sora', system-ui, sans-serif);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.35);
+      margin: 0 0 20px 0;
+    }
+    #footer .footer-nav-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #footer .footer-nav-col ul li a {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      transition: color 0.18s ease;
+      display: inline-block;
+    }
+    #footer .footer-nav-col ul li a:hover {
+      color: rgba(255,255,255,0.95);
+    }
+    #footer .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 32px;
+    }
+    #footer .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+    #footer .footer-legal-nav {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+    #footer .footer-legal-nav span {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    @media (max-width: 1024px) {
+      #footer .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+      #footer .footer-brand-col {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 600px) {
+      #footer {
+        padding: 56px 24px 32px;
+      }
+      #footer .footer-top {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      #footer .footer-brand-col {
+        grid-column: auto;
+      }
+      #footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <!-- Brand col -->
+      <div class="footer-brand-col">
+        <span class="footer-logo-slot"><img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/mobius.png" alt="MOBIUS+ logo" style="max-height:32px;width:auto;object-fit:contain;display:block" loading="lazy"></span>
+        <p class="footer-tagline">Intelligent battery intelligence for every stage of the EV lifecycle — from manufacturing to second life.</p>
+        <div class="footer-contact-items">
+          <a href="mailto:products@tataelxsi.co.in">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="1" y="3" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M1 4.5l6 4 6-4" stroke="currentColor" stroke-width="1.3"/></svg>
+            products@tataelxsi.co.in
+          </a>
+        </div>
+      </div>
+
+      <!-- Platform col -->
+      <div class="footer-nav-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="/platform">Overview</a></li>
+          <li><a href="/compliance">Compliance</a></li>
+          <li><a href="/insights">Insights</a></li>
+        </ul>
+      </div>
+
+      <!-- Solutions col -->
+      <div class="footer-nav-col">
+        <h4>Solutions</h4>
+        <ul>
+          <li><a href="/solutions-oems">OEMs</a></li>
+          <li><a href="/solutions-battery-manufacturers">Battery Manufacturers</a></li>
+          <li><a href="/solutions-energy-storage">Energy Storage</a></li>
+          <li><a href="/solutions-fleets">Fleets</a></li>
+          <li><a href="/solutions-finance-insurance">Finance &amp; Insurance</a></li>
+          <li><a href="/solutions-recycling-secondlife">Recycling &amp; Second Life</a></li>
+        </ul>
+      </div>
+
+      <!-- Company col -->
+      <div class="footer-nav-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/insights">Insights</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; <span id="footer-year"></span> Tata Elxsi. All rights reserved.</p>
+      <nav class="footer-legal-nav" aria-label="Legal">
+        <span>Battery intelligence built for the future of mobility.</span>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    })();
+  </script>
+</footer>
+<!-- lpb-footer:end -->
+</body>
+</html>
