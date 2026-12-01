@@ -11,6 +11,27 @@
   ready(function () {
     var header = document.querySelector('.site-header');
 
+    // Theme: light by default; dark only after the visitor chooses it (saved in localStorage)
+    function currentTheme() { return doc.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+    function applyTheme(theme) {
+      if (theme === 'dark') doc.setAttribute('data-theme', 'dark'); else doc.removeAttribute('data-theme');
+      var dark = theme === 'dark';
+      document.querySelectorAll('.theme-toggle').forEach(function (b) {
+        b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        b.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+        var l = b.querySelector('.tt-label');
+        if (l) l.textContent = dark ? 'Light theme' : 'Dark theme';
+      });
+    }
+    applyTheme(currentTheme());
+    document.querySelectorAll('.theme-toggle').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('mobius-theme', next); } catch (e) {}
+      });
+    });
+
     // Header background on scroll
     if (header) {
       var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 12); };

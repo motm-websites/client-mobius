@@ -236,7 +236,7 @@ function resolveRequestPath(rawUrl) {
   return filePath;
 }
 async function findExistingFile(filePath) {
-  for (const candidate of [filePath, `${filePath}.html`]) {
+  for (const candidate of [filePath, import_node_path2.default.join(filePath, "index.html"), `${filePath}.html`]) {
     try {
       const stat = await import_promises3.default.stat(candidate);
       if (stat.isFile()) return candidate;
