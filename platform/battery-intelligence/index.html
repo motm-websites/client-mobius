@@ -16,6 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/site.css">
   <script src="/assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can insights be generated without battery telemetry?","acceptedAnswer":{"@type":"Answer","text":"Available insights depend on accessible, sufficiently reliable data."}},{"@type":"Question","name":"What does battery intelligence cover?","acceptedAnswer":{"@type":"Answer","text":"Condition and health, degradation and remaining life, operational anomalies, and support for commercial decisions."}},{"@type":"Question","name":"How reliable are remaining useful life estimates?","acceptedAnswer":{"@type":"Answer","text":"They depend on usage assumptions, data quality and the model\u0027s validated application range."}},{"@type":"Question","name":"Does analytics replace existing monitoring systems?","acceptedAnswer":{"@type":"Answer","text":"No. Analytics should complement existing monitoring and protection systems."}}]}</script>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to main content</a>
@@ -107,51 +108,33 @@
 <!-- lpb-header:end -->
 
 <main id="main" tabindex="-1">
-  <section class="hero" aria-labelledby="page-title">
+  <section class="hero hero--inner" aria-labelledby="page-title">
+    <div class="hero-bg" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span></div>
     <div class="container hero-grid">
       <div class="hero-copy">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/platform/">Platform</a></li><li aria-current="page">Battery Intelligence &amp; Analytics</li></ol></nav>
+        <span class="eyebrow">Platform</span>
         <h1 id="page-title">Battery Intelligence &amp; Analytics</h1>
         <h2 class="hero-sub grad-text">Understand what your batteries are telling you</h2>
         <p class="hero-intro">Battery performance evolves with chemistry, age, usage, charging behavior and environmental exposure. Connected battery information enables engineering teams to assess condition and investigate patterns that might otherwise remain hidden.</p>
         <div class="btn-row"><a class="btn btn-primary" href="/request-demo/">Schedule a technical demonstration</a></div>
       </div>
-      <div class="hero-visual"><svg viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="hv-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A0D113"/><stop offset="0.45" stop-color="#14B589"/><stop offset="0.75" stop-color="#02B7DA"/><stop offset="1" stop-color="#0374CE"/></linearGradient>
-    <linearGradient id="hv-f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#14B589"/><stop offset="1" stop-color="#02B7DA"/></linearGradient>
-    <radialGradient id="hv-glow" cx="50%" cy="50%" r="50%"><stop class="hv-glow-stop" offset="0"/><stop offset="1" stop-color="#02B7DA" stop-opacity="0"/></radialGradient>
-  </defs>
-  <circle cx="240" cy="200" r="190" fill="url(#hv-glow)"/>
-  <g class="orbit">
-    <circle class="hv-line" cx="240" cy="200" r="168" stroke-dasharray="2 8"/>
-    <circle cx="408" cy="200" r="6" fill="#02B7DA"/><circle cx="72" cy="200" r="6" fill="#A0D113"/>
-    <circle cx="240" cy="32" r="5" fill="#14B589"/><circle cx="240" cy="368" r="5" fill="#0374CE"/>
-    <circle cx="359" cy="81" r="4" fill="#02B7DA"/><circle cx="121" cy="319" r="4" fill="#14B589"/>
-  </g>
-  <polygon class="hv-line" points="240,70 352,135 352,265 240,330 128,265 128,135"/>
-  <polygon class="hv-hex-inner" points="240,100 326,150 326,250 240,300 154,250 154,150"/>
-  <path class="hv-line-accent" d="M128 135 L196 172 M352 135 L284 172 M128 265 L196 240 M352 265 L284 240" stroke-dasharray="3 5"/>
-  <circle cx="128" cy="135" r="4" fill="#14B589"/><circle cx="352" cy="135" r="4" fill="#02B7DA"/><circle cx="128" cy="265" r="4" fill="#A0D113"/><circle cx="352" cy="265" r="4" fill="#0374CE"/>
-  <rect class="hv-core" x="196" y="128" width="88" height="150" rx="16" stroke="url(#hv-g)" stroke-width="3"/>
-  <rect x="224" y="114" width="32" height="12" rx="4" fill="url(#hv-g)"/>
-  <rect x="210" y="244" width="60" height="22" rx="5" fill="url(#hv-f)"/>
-  <rect x="210" y="216" width="60" height="22" rx="5" fill="url(#hv-f)" opacity="0.8"/>
-  <rect x="210" y="188" width="60" height="22" rx="5" fill="url(#hv-f)" opacity="0.6"/>
-  <rect class="pulse" x="210" y="160" width="60" height="22" rx="5" fill="url(#hv-f)" opacity="0.45"/>
-  <g>
-    <rect class="hv-panel" x="30" y="92" width="96" height="58" rx="10"/>
-    <rect class="hv-txt-strong" x="42" y="105" width="40" height="5" rx="2.5"/>
-    <rect class="hv-txt-soft" x="42" y="117" width="66" height="4" rx="2"/>
-    <polyline points="42,140 56,132 68,136 82,126 112,130" fill="none" stroke="#14B589" stroke-width="2" stroke-linecap="round"/>
-  </g>
-  <g>
-    <rect class="hv-panel" x="352" y="250" width="100" height="60" rx="10"/>
-    <circle class="hv-ring" cx="374" cy="280" r="12" stroke-width="3"/>
-    <circle cx="374" cy="280" r="12" fill="none" stroke="url(#hv-g)" stroke-width="3" stroke-dasharray="52 76" stroke-linecap="round"/>
-    <rect class="hv-txt-strong" x="394" y="270" width="44" height="5" rx="2.5"/>
-    <rect class="hv-txt-soft" x="394" y="282" width="32" height="4" rx="2"/>
-  </g>
-</svg></div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 320 320" focusable="false">
+          <defs>
+            <linearGradient id="ha-blob" x1="0" y1="0" x2="1" y2="1"><stop class="ha-stop-1" offset="0"/><stop class="ha-stop-2" offset="1"/></linearGradient>
+            <linearGradient id="ha-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A0D113"/><stop offset="0.5" stop-color="#14B589"/><stop offset="1" stop-color="#0374CE"/></linearGradient>
+          </defs>
+          <path class="ha-blob" d="M160 22C232 18 298 76 296 154C294 236 232 298 154 296C80 294 22 236 26 158C30 86 88 26 160 22Z" fill="url(#ha-blob)"/>
+          <circle class="ha-ring" cx="160" cy="160" r="122" stroke-dasharray="3 8"/>
+          <g class="ha-orbit">
+            <circle cx="160" cy="38" r="6" fill="#A0D113"/><circle cx="282" cy="160" r="5" fill="#02B7DA"/><circle cx="74" cy="246" r="5" fill="#14B589"/>
+          </g>
+          <circle class="ha-core" cx="160" cy="160" r="78"/>
+          <circle cx="160" cy="160" r="78" fill="none" stroke="url(#ha-ring)" stroke-width="2" opacity="0.7"/>
+          <svg x="110" y="110" width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="url(#mg)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M6 15h3l2-5 3 8 2-5h3"/></svg>
+        </svg>
+      </div>
     </div>
   </section>
   <section class="section" aria-label="Battery Intelligence &amp; Analytics">
@@ -185,11 +168,14 @@
     </div>
   </section>
   <section class="cta-band" aria-label="Schedule a technical demonstration"><div class="container"><div class="cta-panel reveal"><a class="btn btn-primary" href="/request-demo/">Schedule a technical demonstration</a></div></div></section>
-  <section class="section section--alt" aria-labelledby="faq-heading">
+  <section class="section section--alt faq-section" aria-labelledby="faq-heading">
     <div class="container">
-      <div class="section-head"><h2 id="faq-heading">FAQ</h2></div>
-      <div class="faq">
-        <details class="reveal"><summary><h3>Can insights be generated without battery telemetry?</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="answer"><p>Available insights depend on accessible, sufficiently reliable data.</p></div></details>
+      <h2 id="faq-heading" class="faq-title">Frequently asked questions</h2>
+      <div class="faq" data-faq>
+        <div class="faq-item is-open"><h3 class="faq-q"><button type="button" class="faq-btn" id="faq-q-0" aria-expanded="true" aria-controls="faq-a-0"><span class="faq-q-text">Can insights be generated without battery telemetry?</span><span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-a" id="faq-a-0" role="region" aria-labelledby="faq-q-0"><div class="faq-a-inner"><p>Available insights depend on accessible, sufficiently reliable data.</p></div></div></div>
+        <div class="faq-item"><h3 class="faq-q"><button type="button" class="faq-btn" id="faq-q-1" aria-expanded="false" aria-controls="faq-a-1"><span class="faq-q-text">What does battery intelligence cover?</span><span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1"><div class="faq-a-inner"><p>Condition and health, degradation and remaining life, operational anomalies, and support for commercial decisions.</p></div></div></div>
+        <div class="faq-item"><h3 class="faq-q"><button type="button" class="faq-btn" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2"><span class="faq-q-text">How reliable are remaining useful life estimates?</span><span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2"><div class="faq-a-inner"><p>They depend on usage assumptions, data quality and the model's validated application range.</p></div></div></div>
+        <div class="faq-item"><h3 class="faq-q"><button type="button" class="faq-btn" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3"><span class="faq-q-text">Does analytics replace existing monitoring systems?</span><span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3"><div class="faq-a-inner"><p>No. Analytics should complement existing monitoring and protection systems.</p></div></div></div>
       </div>
     </div>
   </section>
@@ -197,19 +183,27 @@
 
 <!-- lpb-footer:start — edit partials/footer.html, not this block -->
 <footer class="site-footer" id="footer">
-  <div class="container">
+  <div class="footer-cta">
+    <div class="container footer-cta-inner">
+      <p class="footer-cta-title">Intelligence for every battery. Value across every lifecycle.</p>
+      <a class="btn btn-white" href="/request-demo/">Request a demo</a>
+    </div>
+  </div>
+  <div class="container footer-main">
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="/images/mobius-logo-dark-bg.png" alt="MOBIUS+ logo" width="140" height="40" loading="lazy">
-        <p>Intelligence for every battery. Value across every lifecycle.</p>
+        <p>The intelligence layer for the global battery economy.</p>
+        <ul class="pillar-chips"><li>Comply</li><li>Optimize</li><li>Trust</li><li>Realize value</li></ul>
       </div>
-      <div class="footer-col"><h4>Platform</h4><ul><li><a href="/platform/">Overview</a></li><li><a href="/platform/digital-battery-passport/">Digital Battery Passport</a></li><li><a href="/platform/battery-digital-identity/">Digital Identity</a></li><li><a href="/platform/battery-intelligence/">Intelligence</a></li><li><a href="/platform/lifecycle-traceability/">Traceability</a></li><li><a href="/platform/asset-value-rwa/">Asset Value &amp; RWA</a></li><li><a href="/platform/apis-integrations/">APIs &amp; Integration</a></li></ul></div>
-      <div class="footer-col"><h4>Industries</h4><ul><li><a href="/industries/automotive-ev-oems/">OEMs</a></li><li><a href="/industries/battery-cell-manufacturers/">Cell &amp; Battery Manufacturers</a></li><li><a href="/industries/battery-energy-storage/">BESS</a></li><li><a href="/industries/commercial-ev-fleets/">Fleets</a></li><li><a href="/industries/battery-swapping-baas/">Swapping &amp; BaaS</a></li><li><a href="/industries/battery-finance-insurance/">Finance &amp; Insurance</a></li><li><a href="/industries/second-life-recycling/">Second-life &amp; Recycling</a></li></ul></div>
-      <div class="footer-col"><h4>Solutions</h4><ul><li><a href="/solutions/battery-safety-risk/">Safety</a></li><li><a href="/solutions/battery-warranty-management/">Warranty</a></li><li><a href="/solutions/battery-circularity/">Circularity</a></li></ul><h4>Compliance</h4><ul><li><a href="/compliance/eu-battery-regulation/">EU Regulation</a></li><li><a href="/compliance/india-battery-aadhaar/">India Aadhaar</a></li><li><a href="/compliance/battery-sustainability-esg/">Sustainability &amp; ESG</a></li></ul><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/request-demo/">Demo</a></li></ul></div>
+      <details class="footer-col" open><summary><h4>Platform</h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="/platform/">Overview</a></li><li><a href="/platform/digital-battery-passport/">Digital Battery Passport</a></li><li><a href="/platform/battery-digital-identity/">Digital Identity</a></li><li><a href="/platform/battery-intelligence/">Battery Intelligence</a></li><li><a href="/platform/lifecycle-traceability/">Lifecycle Traceability</a></li><li><a href="/platform/asset-value-rwa/">Asset Value &amp; RWA</a></li><li><a href="/platform/apis-integrations/">APIs &amp; Integration</a></li></ul></details>
+      <details class="footer-col" open><summary><h4>Industries</h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="/industries/automotive-ev-oems/">Automotive &amp; EV OEMs</a></li><li><a href="/industries/battery-cell-manufacturers/">Cell &amp; Battery Manufacturers</a></li><li><a href="/industries/battery-energy-storage/">Battery Energy Storage</a></li><li><a href="/industries/commercial-ev-fleets/">Commercial EV Fleets</a></li><li><a href="/industries/battery-swapping-baas/">Battery Swapping &amp; BaaS</a></li><li><a href="/industries/battery-finance-insurance/">Finance &amp; Insurance</a></li><li><a href="/industries/second-life-recycling/">Second-life &amp; Recycling</a></li></ul></details>
+      <details class="footer-col" open><summary><h4>Solutions &amp; Compliance</h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="/solutions/battery-safety-risk/">Battery Safety &amp; Risk</a></li><li><a href="/solutions/battery-warranty-management/">Warranty &amp; Lifecycle Risk</a></li><li><a href="/solutions/battery-circularity/">Second Life &amp; Circular Economy</a></li><li><a href="/compliance/eu-battery-regulation/">EU Battery Regulation</a></li><li><a href="/compliance/india-battery-aadhaar/">India Battery Aadhaar</a></li><li><a href="/compliance/battery-sustainability-esg/">Sustainability &amp; ESG</a></li></ul></details>
+      <details class="footer-col" open><summary><h4>Company</h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="/about/">About MOBIUS+</a></li><li><a href="/request-demo/">Request a Demo</a></li></ul></details>
     </div>
     <div class="footer-bottom">
-      <p>&copy; <span id="footer-year"></span> Tata Elxsi. All rights reserved.</p>
-      <a href="/sources/">Sources</a>
+      <p>© 2026 Tata Elxsi. All rights reserved.</p>
+      <p>A Tata Elxsi Product</p>
     </div>
   </div>
 </footer>

@@ -128,8 +128,26 @@
       });
     }
 
-    // Footer year
-    var y = document.getElementById('footer-year');
-    if (y) y.textContent = new Date().getFullYear();
+    // FAQ accordion (first item open; button + aria-expanded; CSS animates the height)
+    document.querySelectorAll('[data-faq] .faq-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var item = btn.closest('.faq-item');
+        var open = !item.classList.contains('is-open');
+        item.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    // Footer columns: collapsible on mobile, always open on wider screens
+    var footerCols = Array.prototype.slice.call(document.querySelectorAll('.footer-col'));
+    var mqFooter = window.matchMedia('(max-width: 700px)');
+    function syncFooter() { footerCols.forEach(function (d) { d.open = !mqFooter.matches; }); }
+    if (footerCols.length) {
+      syncFooter();
+      if (mqFooter.addEventListener) mqFooter.addEventListener('change', syncFooter); else if (mqFooter.addListener) mqFooter.addListener(syncFooter);
+      footerCols.forEach(function (d) {
+        d.querySelector('summary').addEventListener('click', function (e) { if (!mqFooter.matches) e.preventDefault(); });
+      });
+    }
   });
 })();
