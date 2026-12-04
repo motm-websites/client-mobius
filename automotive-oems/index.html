@@ -54,18 +54,19 @@
 <!-- lpb-header:end -->
 
 <main id="main" tabindex="-1">
-  <section class="hero hero--inner" aria-labelledby="page-title">
-    <div class="hero-bg" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span></div>
-    <div class="container hero-grid">
-      <div class="hero-copy">
+<!-- page-header:start — shared template partials/page-header.html -->
+<section class="page-header" aria-labelledby="page-title">
+    <div class="container page-header-grid">
+      <div class="page-header-copy">
         <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Automotive OEMs</li></ol></nav>
         <p class="eyebrow">Automotive OEMs</p>
         <h1 id="page-title">Change the economics of battery warranty.</h1>
         <div class="btn-row"><a class="btn btn-primary" href="/#engage">Explore a battery warranty and field intelligence pilot</a></div>
       </div>
-      <figure class="media media--hero"><picture><source type="image/avif" srcset="/images/photos/hero-oems.avif"><img src="/images/photos/hero-oems.webp" width="1200" height="900" alt="Car body moving along an automated assembly line between robotic arms" loading="eager" fetchpriority="high" decoding="async"></picture></figure>
+      <div class="page-header-media"><figure class="media media--frame"><picture><source type="image/avif" srcset="/images/photos/hero-oems.avif"><img src="/images/photos/hero-oems.webp" width="1200" height="900" alt="Car body moving along an automated assembly line between robotic arms" loading="eager" fetchpriority="high" decoding="async"></picture></figure></div>
     </div>
   </section>
+<!-- page-header:end -->
   <section class="section">
     <div class="container">
       <h2 class="sec-h">The business problem</h2>
@@ -93,20 +94,21 @@
     </div>
   </section>
   <section class="cta-band" aria-label="Explore a battery warranty and field intelligence pilot"><div class="container"><div class="cta-panel reveal"><a class="btn btn-primary" href="/#engage">Explore a battery warranty and field intelligence pilot</a></div></div></section>
-  <section class="part-band"><div class="container"><p class="eyebrow">OEMs</p><h2 class="part-h">Strengthen warranty and after-sales economics.</h2></div></section>
-  <section class="section">
+  <section class="section part">
     <div class="container">
-      <h2 class="sec-h">Where the economic value comes from</h2>
+      <p class="eyebrow">OEMs</p>
+      <h2 class="sec-h">Strengthen warranty and after-sales economics.</h2>
+      <div class="subsec">
+        <h3 class="sub-h">Where the economic value comes from</h3>
       <p class="prose">Connecting field performance with service history and manufacturing records can help engineers identify patterns that warrant further investigation. More targeted diagnostic workflows can support approved repair-versus-replacement decisions, reduce repetitive investigations and improve coordination across service locations. The goal is to avoid unnecessary interventions while maintaining safety and product quality.</p>
       <p class="prose">Portfolio visibility can help warranty teams understand exposure, prioritize engineering action and plan service resources more effectively. Field evidence can also inform future battery design, supplier discussions and customer-facing services. The indirect value lies in product reliability, customer confidence and stronger after-sales relationships. Any reduction in actual warranty expense or improvement in service productivity needs to be demonstrated through the OEM’s approved processes.</p>
-    </div>
-  </section>
-  <section class="section section--alt">
-    <div class="container">
-      <h2 class="sec-h">How to evaluate the value in your business</h2>
+      </div>
+      <div class="subsec">
+        <h3 class="sub-h">How to evaluate the value in your business</h3>
       <p class="prose">Use one pack family or comparable vehicle population. Establish baseline warranty cost, replacement and repair decisions, diagnostic time and failure classifications. Link approved field evidence to engineering review. Validate safety and repair eligibility with the OEM. Compare outcomes against a suitable baseline, including repeat repairs and customer impact.</p>
-      <div class="card wide-block kpi-block reveal"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="url(#mg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>Evidence and KPIs<span class="sr-only">:</span></h3><ul class="pills"><li class="pill">cost per warranty case<span class="sr-only">, </span></li><li class="pill">avoidable replacement rate<span class="sr-only">, </span></li><li class="pill">repeat repair rate<span class="sr-only">, </span></li><li class="pill">diagnostic turnaround<span class="sr-only">, </span></li><li class="pill">anomaly review quality<span class="sr-only">, </span></li><li class="pill">reserve accuracy<span class="sr-only"> and </span></li><li class="pill">customer satisfaction<span class="sr-only">.</span></li></ul><p class="note">Do not treat reserve movements as cash savings or count replacement savings twice through a reduction in overall warranty spend.</p></div>
-      <div class="card highlight-card reveal"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="url(#mg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/></svg></div><h3>New revenue opportunity<span class="sr-only">:</span></h3><p class="cap">explore paid battery condition reports and extended service packages, subject to approved assessment methods, customer demand and delivery economics.</p></div>
+      <div class="card wide-block kpi-block reveal"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="url(#mg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><p class="inline-label"><strong>Evidence and KPIs:</strong></p><ul class="pills"><li class="pill">cost per warranty case<span class="sr-only">, </span></li><li class="pill">avoidable replacement rate<span class="sr-only">, </span></li><li class="pill">repeat repair rate<span class="sr-only">, </span></li><li class="pill">diagnostic turnaround<span class="sr-only">, </span></li><li class="pill">anomaly review quality<span class="sr-only">, </span></li><li class="pill">reserve accuracy<span class="sr-only"> and </span></li><li class="pill">customer satisfaction<span class="sr-only">.</span></li></ul><p class="note">Do not treat reserve movements as cash savings or count replacement savings twice through a reduction in overall warranty spend.</p></div>
+      <div class="card highlight-card reveal"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="url(#mg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/></svg></div><p><strong>New revenue opportunity:</strong> explore paid battery condition reports and extended service packages, subject to approved assessment methods, customer demand and delivery economics.</p></div>
+      </div>
     </div>
   </section>
   <section class="cta-band" aria-label="Explore the value of your warranty and service opportunity"><div class="container"><div class="cta-panel reveal"><a class="btn btn-primary" href="/#engage">Explore the value of your warranty and service opportunity</a></div></div></section>

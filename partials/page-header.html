@@ -1,0 +1,13 @@
+<!-- Shared inner page header. One template for /insurance/, /automotive-oems/, /financiers/, /compliance/, /technology/ and /asset-value-rwa/.
+     The site build fills the {{tokens}}; change the layout here, never in a single page. Styles: .page-header in assets/site.css. -->
+  <section class="page-header" aria-labelledby="page-title">
+    <div class="container page-header-grid">
+      <div class="page-header-copy">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">{{crumb}}</li></ol></nav>
+        <p class="eyebrow">{{eyebrow}}</p>
+        <h1 id="page-title">{{title}}</h1>
+        <div class="btn-row"><a class="btn btn-primary" href="{{cta_href}}">{{cta_label}}</a></div>
+      </div>
+      <div class="page-header-media">{{media}}</div>
+    </div>
+  </section>

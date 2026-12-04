@@ -54,18 +54,19 @@
 <!-- lpb-header:end -->
 
 <main id="main" tabindex="-1">
-  <section class="hero hero--inner" aria-labelledby="page-title">
-    <div class="hero-bg" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span></div>
-    <div class="container hero-grid">
-      <div class="hero-copy">
+<!-- page-header:start — shared template partials/page-header.html -->
+<section class="page-header" aria-labelledby="page-title">
+    <div class="container page-header-grid">
+      <div class="page-header-copy">
         <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Technology</li></ol></nav>
         <p class="eyebrow">Technology</p>
         <h1 id="page-title">Built to connect. Designed for enterprise decisions.</h1>
         <div class="btn-row"><a class="btn btn-primary" href="/#engage">Discuss your data architecture with a solution specialist</a></div>
       </div>
-      <figure class="media media--illustration media--hero"><img src="/images/illustrations/macro-cells.svg" width="1200" height="900" alt="Illustration of close-up cylindrical battery cells (conceptual illustration)" loading="eager" fetchpriority="high" decoding="async"></figure>
+      <div class="page-header-media"><figure class="media media--illustration media--frame"><img src="/images/illustrations/macro-cells.svg" width="1200" height="900" alt="Illustration of close-up cylindrical battery cells (conceptual illustration)" loading="eager" fetchpriority="high" decoding="async"></figure></div>
     </div>
   </section>
+<!-- page-header:end -->
   <section class="section">
     <div class="container">
       <h2 class="sec-h">The problem: battery information is fragmented.</h2>
@@ -91,24 +92,25 @@
     </div>
   </section>
   <section class="cta-band" aria-label="Discuss your data architecture with a solution specialist"><div class="container"><div class="cta-panel reveal"><a class="btn btn-primary" href="/#engage">Discuss your data architecture with a solution specialist</a></div></div></section>
-  <section class="part-band"><div class="container"><h2 class="part-h">From electrochemistry to economics.</h2><p class="part-intro">The commercial value of a battery cannot be inferred from age or mileage alone. Calendar ageing, cycle ageing, chemistry, temperature exposure and charging behaviour can influence its usable capacity and performance. Decision-makers need to understand what the available measurements can and cannot establish.</p></div></section>
-  <section class="section" id="five-layers">
+  <section class="section part" id="five-layers">
     <div class="container">
-      <h2 class="sec-h">Five connected layers of intelligence</h2>
-      <figure class="layers-v" aria-label="Five connected layers of intelligence"><ol>
-        <li class="layer reveal"><span class="layer-num">01</span><span class="sr-only"> / </span><div class="layer-body"><h3>Battery science.</h3><p>Understand physical characteristics, chemistry, ageing mechanisms and the operating limits relevant to a battery. The value is a technically meaningful basis for interpreting field behaviour.</p></div></li>
-        <li class="layer reveal"><span class="layer-num">02</span><span class="sr-only"> / </span><div class="layer-body"><h3>Connected data.</h3><p>Assemble available voltage, current, temperature, charging history, usage patterns, service events and other supported information. Check coverage, quality, timestamp consistency and asset matching before analysis.</p></div></li>
-        <li class="layer reveal"><span class="layer-num">03</span><span class="sr-only"> / </span><div class="layer-body"><h3>Digital trust.</h3><p>Associate evidence with a persistent identity, maintain provenance and govern access to relevant records. Trust depends on source quality, integrity and permission—not on a digital identifier alone.</p></div></li>
-        <li class="layer reveal"><span class="layer-num">04</span><span class="sr-only"> / </span><div class="layer-body"><h3>Battery intelligence.</h3><p>Interpret condition indicators, degradation patterns and unusual behaviour in the context of relevant chemistry, operating environment and available data. State of health (SoH) reflects a defined aspect of battery condition; remaining useful life (RUL) is a conditional estimate, not a guaranteed expiry date. Models require validation for intended applications.</p></div></li>
-        <li class="layer reveal"><span class="layer-num">05</span><span class="sr-only"> / </span><div class="layer-body"><h3>Economic intelligence.</h3><p>Convert technical evidence into decision inputs: engineering review priority, warranty exposure scenarios, underwriting evidence, residual value assessment and recovery options. The business owner makes the final decision using additional commercial and regulatory factors.</p></div></li>
-      </ol></figure>
-      <div class="video-slot" data-video-slot hidden></div>
-    </div>
-  </section>
-  <section class="section section--alt">
-    <div class="container">
-      <h2 class="sec-h">From an observation to an action</h2>
+      <h2 class="sec-h">From electrochemistry to economics.</h2>
+      <p class="lead part-intro">The commercial value of a battery cannot be inferred from age or mileage alone. Calendar ageing, cycle ageing, chemistry, temperature exposure and charging behaviour can influence its usable capacity and performance. Decision-makers need to understand what the available measurements can and cannot establish.</p>
+      <div class="subsec">
+        <h3 class="sub-h">Five connected layers of intelligence</h3>
+        <figure class="layers-v" aria-label="Five connected layers of intelligence"><ol>
+        <li class="layer reveal"><div class="layer-body"><h4 class="layer-h"><span class="layer-num">01</span><span class="sr-only"> / </span>Battery science.</h4><p>Understand physical characteristics, chemistry, ageing mechanisms and the operating limits relevant to a battery. The value is a technically meaningful basis for interpreting field behaviour.</p></div></li>
+        <li class="layer reveal"><div class="layer-body"><h4 class="layer-h"><span class="layer-num">02</span><span class="sr-only"> / </span>Connected data.</h4><p>Assemble available voltage, current, temperature, charging history, usage patterns, service events and other supported information. Check coverage, quality, timestamp consistency and asset matching before analysis.</p></div></li>
+        <li class="layer reveal"><div class="layer-body"><h4 class="layer-h"><span class="layer-num">03</span><span class="sr-only"> / </span>Digital trust.</h4><p>Associate evidence with a persistent identity, maintain provenance and govern access to relevant records. Trust depends on source quality, integrity and permission—not on a digital identifier alone.</p></div></li>
+        <li class="layer reveal"><div class="layer-body"><h4 class="layer-h"><span class="layer-num">04</span><span class="sr-only"> / </span>Battery intelligence.</h4><p>Interpret condition indicators, degradation patterns and unusual behaviour in the context of relevant chemistry, operating environment and available data. State of health (SoH) reflects a defined aspect of battery condition; remaining useful life (RUL) is a conditional estimate, not a guaranteed expiry date. Models require validation for intended applications.</p></div></li>
+        <li class="layer reveal"><div class="layer-body"><h4 class="layer-h"><span class="layer-num">05</span><span class="sr-only"> / </span>Economic intelligence.</h4><p>Convert technical evidence into decision inputs: engineering review priority, warranty exposure scenarios, underwriting evidence, residual value assessment and recovery options. The business owner makes the final decision using additional commercial and regulatory factors.</p></div></li>
+        </ol></figure>
+        <div class="video-slot" data-video-slot hidden></div>
+      </div>
+      <div class="subsec">
+        <h3 class="sub-h">From an observation to an action</h3>
       <p class="prose">Suppose a population of otherwise similar vehicles shows differing capacity retention. Engineering can investigate usage and manufacturing differences; warranty teams can review relevant service cases; authorized financial partners can use appropriately validated evidence in their own assessment. The platform's value is the connection between evidence and the decision—not a universal score.</p>
+      </div>
     </div>
   </section>
   <section class="cta-band" aria-label="Explore how battery science supports your business"><div class="container"><div class="cta-panel reveal"><a class="btn btn-primary" href="/#engage">Explore how battery science supports your business</a></div></div></section>

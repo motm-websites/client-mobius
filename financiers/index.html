@@ -54,18 +54,19 @@
 <!-- lpb-header:end -->
 
 <main id="main" tabindex="-1">
-  <section class="hero hero--inner" aria-labelledby="page-title">
-    <div class="hero-bg" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span></div>
-    <div class="container hero-grid">
-      <div class="hero-copy">
+<!-- page-header:start — shared template partials/page-header.html -->
+<section class="page-header" aria-labelledby="page-title">
+    <div class="container page-header-grid">
+      <div class="page-header-copy">
         <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Financiers</li></ol></nav>
         <p class="eyebrow">Financiers</p>
         <h1 id="page-title">Understand the asset behind the financing decision.</h1>
         <div class="btn-row"><a class="btn btn-primary" href="/#engage">Discuss a battery asset intelligence pilot</a></div>
       </div>
-      <figure class="media media--hero"><picture><source type="image/avif" srcset="/images/photos/hero-financiers.avif"><img src="/images/photos/hero-financiers.webp" width="1200" height="900" alt="Aerial view of rows of parked cars in an open car park" loading="eager" fetchpriority="high" decoding="async"></picture></figure>
+      <div class="page-header-media"><figure class="media media--frame"><picture><source type="image/avif" srcset="/images/photos/hero-financiers.avif"><img src="/images/photos/hero-financiers.webp" width="1200" height="900" alt="Aerial view of rows of parked cars in an open car park" loading="eager" fetchpriority="high" decoding="async"></picture></figure></div>
     </div>
   </section>
+<!-- page-header:end -->
   <section class="section">
     <div class="container">
       <h2 class="sec-h">The business problem</h2>
@@ -92,20 +93,21 @@
     </div>
   </section>
   <section class="cta-band" aria-label="Discuss a battery asset intelligence pilot"><div class="container"><div class="cta-panel reveal"><a class="btn btn-primary" href="/#engage">Discuss a battery asset intelligence pilot</a></div></div></section>
-  <section class="part-band"><div class="container"><p class="eyebrow">Financiers</p><h2 class="part-h">Strengthen collateral and asset lifecycle decisions.</h2></div></section>
-  <section class="section">
+  <section class="section part">
     <div class="container">
-      <h2 class="sec-h">Where the economic value comes from</h2>
+      <p class="eyebrow">Financiers</p>
+      <h2 class="sec-h">Strengthen collateral and asset lifecycle decisions.</h2>
+      <div class="subsec">
+        <h3 class="sub-h">Where the economic value comes from</h3>
       <p class="prose">Battery-specific condition and history can complement conventional vehicle appraisals, helping asset teams understand what additional technical evidence is needed at origination, during a lease and at recovery. More consistent records can support coordination between lenders, asset owners, independent valuers and remarketing partners, reducing information gaps and duplicated assessment effort where workflows permit.</p>
       <p class="prose">Improved asset transparency can support more informed recovery and resale decisions, clearer portfolio review and evaluation of new leasing or battery-as-a-service structures. These opportunities may strengthen confidence in the underlying asset without implying a higher collateral value, lower default rate or guaranteed recovery. Commercial outcomes depend on independent valuation, actual market conditions, credit policy and validated operational evidence.</p>
-    </div>
-  </section>
-  <section class="section section--alt">
-    <div class="container">
-      <h2 class="sec-h">How to evaluate the value in your business</h2>
+      </div>
+      <div class="subsec">
+        <h3 class="sub-h">How to evaluate the value in your business</h3>
       <p class="prose">Choose one comparable vehicle and finance product segment. Establish the current valuation process, recovery net proceeds, recovery timing and assessment cost. Compare condition evidence with independent inspection and actual sale proceeds. Control for vehicle age, chemistry, mileage, location and market-price changes. Obtain data rights and verify asset matching, particularly where batteries have been replaced.</p>
-      <div class="card wide-block kpi-block reveal"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="url(#mg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>Evidence and KPIs<span class="sr-only">:</span></h3><ul class="pills"><li class="pill">data coverage<span class="sr-only">, </span></li><li class="pill">valuation error versus realized net sale price<span class="sr-only">, </span></li><li class="pill">turnaround<span class="sr-only">, </span></li><li class="pill">net recovery<span class="sr-only">, </span></li><li class="pill">LGD<span class="sr-only"> and </span></li><li class="pill">cost to serve<span class="sr-only">.</span></li></ul><p class="note">Track credit model validation, privacy and fair treatment. Do not assume a reduction in probability of default from battery health data.</p></div>
-      <div class="card highlight-card reveal"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="url(#mg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/></svg></div><h3>New revenue opportunity<span class="sr-only">:</span></h3><p class="cap">explore leasing and asset-backed financing structures with appropriate partners, subject to underwriting, legal rights, funding economics and regulatory approval.</p></div>
+      <div class="card wide-block kpi-block reveal"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="url(#mg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><p class="inline-label"><strong>Evidence and KPIs:</strong></p><ul class="pills"><li class="pill">data coverage<span class="sr-only">, </span></li><li class="pill">valuation error versus realized net sale price<span class="sr-only">, </span></li><li class="pill">turnaround<span class="sr-only">, </span></li><li class="pill">net recovery<span class="sr-only">, </span></li><li class="pill">LGD<span class="sr-only"> and </span></li><li class="pill">cost to serve<span class="sr-only">.</span></li></ul><p class="note">Track credit model validation, privacy and fair treatment. Do not assume a reduction in probability of default from battery health data.</p></div>
+      <div class="card highlight-card reveal"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="url(#mg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/></svg></div><p><strong>New revenue opportunity:</strong> explore leasing and asset-backed financing structures with appropriate partners, subject to underwriting, legal rights, funding economics and regulatory approval.</p></div>
+      </div>
     </div>
   </section>
   <section class="cta-band" aria-label="Build a collateral and residual-value intelligence business case"><div class="container"><div class="cta-panel reveal"><a class="btn btn-primary" href="/#engage">Build a collateral and residual-value intelligence business case</a></div></div></section>
