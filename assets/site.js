@@ -52,12 +52,12 @@
       items.forEach(function (li) {
         if (li === except) return;
         li.classList.remove('is-open');
-        var b = li.querySelector('.nav-trigger');
+        var b = li.querySelector('button.nav-trigger');
         if (b) b.setAttribute('aria-expanded', 'false');
       });
     }
     items.forEach(function (li) {
-      var btn = li.querySelector('.nav-trigger');
+      var btn = li.querySelector('button.nav-trigger');
       if (!btn) return;
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
@@ -127,6 +127,21 @@
         io.observe(el);
       });
     }
+
+    // Homepage 07: qualitative operating-profile selector (all panel text stays in the DOM)
+    document.querySelectorAll('[data-interact]').forEach(function (box) {
+      var btns = Array.prototype.slice.call(box.querySelectorAll('.profile-btn'));
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          btns.forEach(function (o) {
+            var on = o === b;
+            o.setAttribute('aria-pressed', on ? 'true' : 'false');
+            var panel = document.getElementById(o.getAttribute('aria-controls'));
+            if (panel) panel.classList.toggle('is-active', on);
+          });
+        });
+      });
+    });
 
     // FAQ accordion (first item open; button + aria-expanded; CSS animates the height)
     document.querySelectorAll('[data-faq] .faq-btn').forEach(function (btn) {
