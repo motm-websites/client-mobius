@@ -41,7 +41,7 @@
 
     // Active link
     var path = window.location.pathname.replace(/\/$/, '') || '/';
-    document.querySelectorAll('.site-header a[href], .site-footer a[href]').forEach(function (a) {
+    document.querySelectorAll('.site-header a[href], .mobile-menu a[href], .site-footer a[href]').forEach(function (a) {
       var href = (a.getAttribute('href') || '').replace(/\/$/, '') || '/';
       if (href === path) { a.classList.add('is-active'); a.setAttribute('aria-current', 'page'); }
     });
@@ -77,26 +77,74 @@
       });
     });
     document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.nav-item')) closeAll(null); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        closeAll(null);
-        if (header && header.classList.contains('menu-open')) toggleMenu(false);
-      }
-    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
 
-    // Mobile menu
+    // Mobile menu: full-screen dialog rendered at body level (outside .site-header, whose
+    // backdrop-filter would otherwise become the containing block of a position:fixed panel)
     var toggle = document.querySelector('.menu-toggle');
-    function toggleMenu(force) {
-      if (!header || !toggle) return;
-      var open = typeof force === 'boolean' ? force : !header.classList.contains('menu-open');
-      header.classList.toggle('menu-open', open);
+    var menu = document.getElementById('mobile-nav');
+    var menuOpen = false, hideTimer = null;
+    var motionOff = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function focusables() {
+      return Array.prototype.slice.call(menu.querySelectorAll('a[href], button:not([disabled])'))
+        .filter(function (el) { return el.offsetParent !== null || el === document.activeElement; });
+    }
+    function setMenu(open, restoreFocus) {
+      if (!menu || !toggle || open === menuOpen) return;
+      menuOpen = open;
+      clearTimeout(hideTimer);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      document.body.classList.toggle('no-scroll', open);
+      doc.classList.toggle('menu-locked', open);
+      if (open) {
+        menu.hidden = false;
+        void menu.offsetWidth;                       // start the 250ms transition from the hidden state
+        menu.classList.add('is-open');
+        var first = menu.querySelector('.mm-close'); if (first) first.focus();
+      } else {
+        menu.classList.remove('is-open');
+        var finish = function () { if (!menuOpen) menu.hidden = true; };
+        if (motionOff.matches) finish(); else hideTimer = setTimeout(finish, 260);
+        if (restoreFocus !== false) toggle.focus();
+      }
     }
-    if (toggle) toggle.addEventListener('click', function () { toggleMenu(); });
-    document.querySelectorAll('.mobile-nav a').forEach(function (a) { a.addEventListener('click', function () { toggleMenu(false); }); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 1080) toggleMenu(false); });
+    if (toggle && menu) {
+      toggle.addEventListener('click', function () { setMenu(!menuOpen); });
+      menu.querySelector('.mm-close').addEventListener('click', function () { setMenu(false); });
+      // links close the menu (navigation continues; scroll lock is released first so /#engage can scroll)
+      menu.querySelectorAll('a[href]').forEach(function (a) { a.addEventListener('click', function () { setMenu(false, false); }); });
+      var acc = menu.querySelector('.mm-acc'), sub = document.getElementById('mm-solutions');
+      if (acc && sub) acc.addEventListener('click', function () {
+        var open = acc.getAttribute('aria-expanded') !== 'true';
+        acc.setAttribute('aria-expanded', open ? 'true' : 'false');
+        sub.hidden = !open;
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!menuOpen) return;
+        if (e.key === 'Escape') { e.preventDefault(); setMenu(false); return; }
+        if (e.key === 'Tab') {                       // keep focus inside the dialog
+          var f = focusables(); if (!f.length) return;
+          var i = f.indexOf(document.activeElement);
+          if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+          else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+        }
+      });
+      var mqDesktop = window.matchMedia('(min-width: 1024px)');
+      var onDesktop = function () { if (mqDesktop.matches) setMenu(false, false); };
+      if (mqDesktop.addEventListener) mqDesktop.addEventListener('change', onDesktop); else if (mqDesktop.addListener) mqDesktop.addListener(onDesktop);
+    }
+
+    // Inner page header: slight parallax on the image (off for reduced motion and small screens)
+    var plx = document.querySelector('.page-header .ph-parallax');
+    if (plx && !motionOff.matches) {
+      var ticking = false;
+      var movePlx = function () {
+        ticking = false;
+        if (window.innerWidth < 768 || window.scrollY > 900) { plx.style.transform = ''; return; }
+        plx.style.transform = 'translate3d(0,' + (window.scrollY * 0.08).toFixed(1) + 'px,0)';
+      };
+      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; window.requestAnimationFrame(movePlx); } }, { passive: true });
+    }
 
     // Read more (text stays in the DOM; only display is toggled)
     document.querySelectorAll('[data-readmore]').forEach(function (card) {

@@ -40,40 +40,61 @@
     </ul></nav>
     <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
     <div class="header-cta"><a class="btn btn-primary" href="/#engage">Request a Demo</a></div>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
-  </div>
-  <div class="mobile-nav" id="mobile-nav">
-    <a class="mobile-link" href="/technology/">Platform</a>
-    <details><summary>Solutions<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="/insurance/">Insurance</a></li><li><a href="/automotive-oems/">Automotive OEMs</a></li><li><a href="/financiers/">Financiers</a></li></ul></details>
-    <a class="mobile-link" href="/compliance/">Compliance</a>
-    <a class="mobile-link" href="/asset-value-rwa/">Asset Value &amp; RWA</a>
-    <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span class="tt-label">Dark theme</span></button>
-    <a class="btn btn-primary" href="/#engage">Request a Demo</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span class="mt-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
   </div>
 </header>
+<div class="mobile-menu" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+  <div class="mm-top">
+    <a class="logo" href="/" aria-label="MOBIUS+ home"><img class="logo-on-light" src="/images/mobius-logo-light-bg.png" alt="MOBIUS+ logo" width="140" height="40"><img class="logo-on-dark" src="/images/mobius-logo-dark-bg.png" alt="MOBIUS+ logo" width="140" height="40"></a>
+    <button class="mm-close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+  <nav class="mm-nav" aria-label="Mobile">
+    <a class="mm-link" href="/technology/">Platform</a>
+    <button class="mm-link mm-acc" type="button" aria-expanded="false" aria-controls="mm-solutions">Solutions<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+    <ul class="mm-sub" id="mm-solutions" hidden>
+      <li><a href="/insurance/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#mg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>Insurance</a></li>
+      <li><a href="/automotive-oems/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#mg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span>Automotive OEMs</a></li>
+      <li><a href="/financiers/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#mg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/></svg></span>Financiers</a></li>
+    </ul>
+    <a class="mm-link" href="/compliance/">Compliance</a>
+    <a class="mm-link" href="/asset-value-rwa/">Asset Value &amp; RWA</a>
+  </nav>
+  <div class="mm-bottom">
+    <button class="theme-toggle mm-theme" type="button" aria-pressed="false" aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span class="tt-label">Dark theme</span></button>
+    <a class="btn btn-primary mm-cta" href="/#engage">Request a Demo</a>
+  </div>
+</div>
 <!-- lpb-header:end -->
 
 <main id="main" tabindex="-1">
 <!-- page-header:start — shared template partials/page-header.html -->
 <section class="page-header" aria-labelledby="page-title">
+    <div class="ph-bg" aria-hidden="true"><span class="ph-orb"></span></div>
     <div class="container page-header-grid">
       <div class="page-header-copy">
         <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Technology</li></ol></nav>
-        <p class="eyebrow">Technology</p>
-        <h1 id="page-title">Built to connect. Designed for enterprise decisions.</h1>
-        <div class="btn-row"><a class="btn btn-primary" href="/#engage">Discuss your data architecture with a solution specialist</a></div>
+        <p class="eyebrow ph-pill"><span class="ph-pill-ico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#mg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg></span>Technology</p>
+        <h1 id="page-title">Built to connect. Designed for <span class="grad-text">enterprise decisions.</span></h1>
+        <div class="btn-row ph-actions"><a class="btn btn-primary" href="/#engage">Discuss your data architecture with a solution specialist</a><a class="ph-faq-link" href="#questions">Questions buyers ask <span aria-hidden="true">&#8595;</span></a></div>
+        <nav class="ph-toc" aria-label="On this page"><ul><li><a href="#problem">The problem: battery information is fragmented.</a></li><li><a href="#solution">The solution: a connected information and intelligence layer.</a></li><li><a href="#five-layers">From electrochemistry to economics.</a></li><li><a href="#questions">Questions buyers ask</a></li></ul></nav>
       </div>
-      <div class="page-header-media"><figure class="media media--illustration media--frame"><img src="/images/illustrations/macro-cells.svg" width="1200" height="900" alt="Illustration of close-up cylindrical battery cells (conceptual illustration)" loading="eager" fetchpriority="high" decoding="async"></figure></div>
+      <div class="ph-visual">
+        <div class="ph-glow" aria-hidden="true"></div>
+        <svg class="ph-ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><linearGradient id="ph-ring-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A0D113"/><stop offset="0.35" stop-color="#14B589"/><stop offset="0.7" stop-color="#02B7DA"/><stop offset="1" stop-color="#0374CE"/></linearGradient></defs><path d="M100 14a86 86 0 1 1-80.8 56.6" fill="none" stroke="url(#ph-ring-g)" stroke-width="7" stroke-linecap="round"/><path d="M8.5 58.5 19.2 70.6l14.6-6.9" fill="none" stroke="url(#ph-ring-g)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="ph-parallax"><figure class="media media--illustration media--frame"><img src="/images/illustrations/macro-cells.svg" width="1200" height="900" alt="Illustration of close-up cylindrical battery cells (conceptual illustration)" loading="eager" fetchpriority="high" decoding="async"></figure></div>
+        <div class="ph-chips" aria-hidden="true"><span class="ph-chip ph-chip-1"><span class="ph-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#mg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></span>Connectivity</span><span class="ph-chip ph-chip-2"><span class="ph-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#mg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/><path d="M7 8h6"/><path d="M7 16h8"/></svg></span>Persistent identity</span><span class="ph-chip ph-chip-3"><span class="ph-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#mg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>Governed exchange</span></div>
+      </div>
     </div>
+    <svg class="ph-wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="ph-wave-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A0D113"/><stop offset="0.34" stop-color="#14B589"/><stop offset="0.67" stop-color="#02B7DA"/><stop offset="1" stop-color="#0374CE"/></linearGradient></defs><path class="ph-wave-fill" d="M0 30C240 54 480 56 720 38S1200 6 1440 22V56H0Z"/><path d="M0 30C240 54 480 56 720 38S1200 6 1440 22" fill="none" stroke="url(#ph-wave-g)" stroke-width="2.5"/></svg>
   </section>
 <!-- page-header:end -->
-  <section class="section">
+  <section class="section" id="problem">
     <div class="container">
       <h2 class="sec-h">The problem: battery information is fragmented.</h2>
       <p class="prose">BMS and telematics platforms, manufacturing records, service systems, insurer workflows and lending systems are built for different purposes. A battery may be identified differently in each system. Even where telemetry exists, decision-makers may lack permission, historical context or the expertise to interpret it consistently.</p>
     </div>
   </section>
-  <section class="section section--alt">
+  <section class="section section--alt" id="solution">
     <div class="container">
       <h2 class="sec-h">The solution: a connected information and intelligence layer.</h2>
       <p class="prose">MOBIUS+ is designed to bring together relevant battery information without requiring an enterprise to replace all its existing systems. Start with the use case and available data, agree how an asset is identified, establish authorized access, and connect relevant records with the business workflow.</p>
